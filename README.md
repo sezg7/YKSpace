@@ -15,13 +15,6 @@ YKSpace, YKS hazırlık sürecindeki öğrencilerin önerilen videolar, yorumlar
 - **Tamamen Yerel Kalıcılık:** Backend gerektirmez; tüm notlar, listeler, görevler ve çalışma süreleri tarayıcının `localStorage` hafızasında saklanır.
 - **Web, Tablet & Mobil Uyumlu:** Masaüstünde 3 sütunlu kokpit, tablette yan yana çalışma düzeni ve mobilde açılır liste çekmecesi ile tüm cihazlarda akıcı çalışır.
 
-## Kendi Hesabında Yayınlama (GitHub Pages)
-
-1. Bu repodaki `index.html` dosyasını kendi reponuza yükleyin veya repoyu **Fork** edin.
-2. GitHub reponuzda **Settings > Pages** sekmesine gidin.
-3. **Build and deployment > Source** kısmından **Deploy from a branch** seçin.
-4. **Branch** olarak `main` ve `/(root)` seçip **Save** butonuna tıklayın.
-
 ## Yerel Bilgisayarda Çalıştırma
 
 YouTube gömülü oynatıcısının `Referer` politikası nedeniyle `index.html` dosyasını doğrudan `file://` olarak açmak yerine basit bir yerel sunucu ile açmanız önerilir:
