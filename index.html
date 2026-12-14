@@ -1,0 +1,1887 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- YouTube Hata 153 önlemi ve GitHub Pages uyumluluğu için referrer politikası -->
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>YKSpace | Uzay Temalı YKS Odak &amp; Ders Çalışma Portalı</title>
+  <!-- Tailwind CSS CDN (Sabit Sürüm) -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <!-- Lucide İkon Kütüphanesi -->
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <!-- Inter & JetBrains Mono Tipografi -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            abyss: 'var(--bg-abyss)',
+            navy: 'var(--bg-navy)',
+            panel: 'var(--bg-panel)',
+            elevated: 'var(--bg-elevated)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      /* Varsayılan Tema: Derin Uzay (Deep Space) */
+      --bg-abyss: #050811;
+      --bg-navy: #0b1120;
+      --bg-panel: #11192c;
+      --bg-elevated: #17223b;
+      --accent-glow-1: rgba(56, 189, 248, 0.08);
+      --accent-glow-2: rgba(129, 140, 248, 0.06);
+      --accent-primary: #38bdf8;
+    }
+
+    body[data-theme="indigo"] {
+      --bg-abyss: #070714;
+      --bg-navy: #0f1024;
+      --bg-panel: #161833;
+      --bg-elevated: #1e2144;
+      --accent-glow-1: rgba(129, 140, 248, 0.09);
+      --accent-glow-2: rgba(192, 132, 252, 0.06);
+      --accent-primary: #818cf8;
+    }
+
+    body[data-theme="emerald"] {
+      --bg-abyss: #040d0c;
+      --bg-navy: #091716;
+      --bg-panel: #0f2220;
+      --bg-elevated: #152e2b;
+      --accent-glow-1: rgba(52, 211, 153, 0.08);
+      --accent-glow-2: rgba(56, 189, 248, 0.05);
+      --accent-primary: #34d399;
+    }
+
+    body[data-theme="slate"] {
+      --bg-abyss: #090a0f;
+      --bg-navy: #12141c;
+      --bg-panel: #191c27;
+      --bg-elevated: #222636;
+      --accent-glow-1: rgba(148, 163, 184, 0.07);
+      --accent-glow-2: rgba(56, 189, 248, 0.04);
+      --accent-primary: #94a3b8;
+    }
+
+    body {
+      background-color: var(--bg-abyss);
+      background-image:
+        radial-gradient(ellipse 75% 40% at 50% -10%, var(--accent-glow-1), transparent),
+        radial-gradient(ellipse 55% 35% at 88% 8%, var(--accent-glow-2), transparent);
+      color: #e2e8f0;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.2); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.38); }
+
+    /* Sinema / Tam Odak Modu */
+    body.focus-cinema-mode #left-sidebar,
+    body.focus-cinema-mode #right-panel,
+    body.focus-cinema-mode #motivation-strip {
+      display: none !important;
+    }
+    body.focus-cinema-mode #main-grid {
+      grid-template-columns: 1fr !important;
+      max-width: 1180px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .glass-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, rgba(255, 255, 255, 0.005) 100%), var(--bg-navy);
+      box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.55), inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.35); }
+      50% { box-shadow: 0 0 0 10px rgba(56, 189, 248, 0); }
+    }
+    .timer-finished-pulse { animation: gentlePulse 1.8s ease-in-out 3; }
+  </style>
+</head>
+<body data-theme="space" class="min-h-screen flex flex-col bg-abyss text-slate-200 antialiased selection:bg-sky-500/30 selection:text-sky-100">
+
+  <!-- =========================================================
+       ÜST ÇUBUK: YKSpace LOGO, HEDEFİM, KRONOMETRE & KİŞİSELLEŞTİRME
+       ========================================================= -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-navy/85 backdrop-blur-xl">
+    <div class="max-w-[1680px] mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
+      <!-- Sol: Uzay Temalı YKSpace Logo & Hedefim -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button id="btn-mobile-playlists" type="button" class="lg:hidden p-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition" title="Oynatma Listeleri">
+          <i data-lucide="library" class="w-5 h-5"></i>
+        </button>
+
+        <!-- Özel Uzay Temalı SVG Logo -->
+        <div class="flex items-center gap-2.5 shrink-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500/20 via-indigo-500/20 to-violet-500/20 border border-sky-400/30 flex items-center justify-center shadow-sm">
+            <svg viewBox="0 0 36 36" class="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="18" cy="18" r="7.5" fill="url(#planetGrad)" />
+              <ellipse cx="18" cy="18" rx="14.5" ry="4.8" transform="rotate(-22 18 18)" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" opacity="0.9" />
+              <circle cx="29" cy="11" r="1.4" fill="#e0f2fe" />
+              <circle cx="8" cy="25" r="1" fill="#a5b4fc" />
+              <defs>
+                <linearGradient id="planetGrad" x1="11" y1="11" x2="25" y2="25" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#38bdf8" />
+                  <stop offset="1" stop-color="#6366f1" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-sm sm:text-base font-bold tracking-tight text-slate-100">YKSpace</span>
+              <span class="hidden xl:inline-block px-1.5 py-0.5 rounded text-[10px] font-medium bg-sky-500/10 text-sky-300 border border-sky-500/20">Odak</span>
+            </div>
+            <p class="hidden sm:block text-[10px] text-slate-400 leading-none">YKS Çalışma Üssü</p>
+          </div>
+        </div>
+
+        <!-- Her An Görünür Düzenlenebilir Hedefim Alanı -->
+        <button id="btn-edit-goal" type="button" class="hidden md:flex items-center gap-1.5 ml-2 px-2.5 py-1 rounded-xl bg-panel/90 hover:bg-elevated border border-slate-700/70 hover:border-amber-400/50 transition max-w-[230px]" title="YKS Hedefini Düzenle">
+          <i data-lucide="flag" class="w-3.5 h-3.5 text-amber-400 shrink-0"></i>
+          <span class="text-[11px] text-slate-400 shrink-0">Hedef:</span>
+          <span id="header-goal-text" class="text-xs font-medium text-amber-200 truncate">Hedefini Belirle</span>
+        </button>
+      </div>
+
+      <!-- Orta: Varsayılan Kronometre + Tek Tıkla Başlat/Durdur + Pomodoro Geçişi -->
+      <div class="flex items-center gap-1.5">
+        <div class="flex items-center rounded-xl bg-panel/90 border border-slate-700/70 p-0.5 shadow-sm">
+          <button id="btn-header-quick-play" type="button" class="px-2 py-1 rounded-lg hover:bg-elevated text-emerald-400 transition flex items-center" title="Kronometreyi / Sayacı Başlat veya Duraklat">
+            <i data-lucide="play" id="header-quick-play-icon" class="w-3.5 h-3.5"></i>
+          </button>
+          <button id="btn-toggle-timer-panel" type="button" class="flex items-center gap-2 px-2.5 py-1 rounded-lg hover:bg-elevated/60 transition text-xs sm:text-sm">
+            <span id="header-timer-dot" class="w-2 h-2 rounded-full bg-slate-500"></span>
+            <span id="header-timer-label" class="hidden sm:inline text-slate-400 font-medium text-xs">Kronometre</span>
+            <span id="header-timer-readout" class="font-mono font-semibold text-emerald-300">00:00:00</span>
+            <span class="text-slate-600 hidden lg:inline">|</span>
+            <span id="header-daily-study" class="hidden lg:inline text-xs text-sky-300 font-medium" title="Bugünkü Net Çalışma">Bugün: 0 dk</span>
+            <i data-lucide="chevron-down" id="timer-chevron" class="w-3.5 h-3.5 text-slate-400 transition-transform"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sağ: Tema Kişiselleştirme, Sinema Modu & Yeni Ekle -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="btn-open-theme-modal" type="button" class="p-2 rounded-xl border border-slate-700/80 bg-panel/90 hover:bg-elevated text-slate-300 hover:text-sky-300 transition" title="Görünüm &amp; Tema Kişiselleştir">
+          <i data-lucide="palette" class="w-4 h-4"></i>
+        </button>
+        <button id="btn-cinema-mode" type="button" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border border-slate-700/80 bg-panel/90 hover:bg-elevated text-slate-200 text-xs sm:text-sm font-medium transition" title="Sinema / Tam Odak Modu (Esc ile çık)">
+          <i data-lucide="maximize-2" class="w-4 h-4 text-indigo-400"></i>
+          <span class="hidden sm:inline" id="cinema-mode-text">Sinema</span>
+        </button>
+        <button id="btn-open-add-modal" type="button" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 text-white text-xs sm:text-sm font-medium transition shadow-md shadow-sky-950/40">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span class="hidden md:inline">Playlist / Video</span>
+          <span class="md:hidden">Ekle</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         MODÜL 3: ZAMANLAYICI ÇEKMECESİ (KRONOMETRE İLK + POMODORO/TYT/AYT)
+         ========================================================= -->
+    <div id="timer-drawer" class="hidden border-t border-slate-800/80 bg-navy/95">
+      <div class="max-w-[1680px] mx-auto px-3 sm:px-5 py-3.5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <!-- Sekme Seçici (Kronometre İlk Sırada) -->
+          <div class="flex items-center gap-1.5 bg-abyss/80 p-1 rounded-xl border border-slate-800 self-start">
+            <button id="tab-stopwatch" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-600 text-white transition">Kronometre (Net Çalışma)</button>
+            <button id="tab-countdown" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 transition">Pomodoro &amp; Sınav Geri Sayım</button>
+          </div>
+
+          <!-- Kronometre Görünümü (Varsayılan Açık) -->
+          <div id="view-stopwatch" class="flex-1 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-4">
+              <div>
+                <div class="text-[11px] text-slate-400">Aktif Oturum</div>
+                <div id="stopwatch-display" class="font-mono text-2xl font-bold tracking-wider text-emerald-300">00:00:00</div>
+              </div>
+              <div class="h-8 w-px bg-slate-800"></div>
+              <div>
+                <div class="text-[11px] text-slate-400">Bugünkü Toplam Net Çalışma</div>
+                <div id="daily-total-display" class="font-mono text-lg font-semibold text-slate-100">0 sa 0 dk</div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="btn-sw-start" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium flex items-center gap-1 transition">
+                <i data-lucide="play" class="w-3.5 h-3.5"></i><span>Başlat</span>
+              </button>
+              <button id="btn-sw-pause" type="button" class="hidden px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-medium flex items-center gap-1 transition">
+                <i data-lucide="pause" class="w-3.5 h-3.5"></i><span>Duraklat</span>
+              </button>
+              <button id="btn-sw-save-to-daily" type="button" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-medium flex items-center gap-1 transition" title="Mevcut oturum süresini günlük toplama aktar ve oturumu sıfırla">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i><span>Oturumu Kaydet</span>
+              </button>
+              <button id="btn-sw-reset" type="button" class="px-2.5 py-1.5 rounded-lg bg-panel hover:bg-elevated border border-slate-700 text-slate-300 text-xs font-medium transition">Sıfırla</button>
+            </div>
+          </div>
+
+          <!-- Geri Sayım / Pomodoro Görünümü -->
+          <div id="view-countdown" class="hidden flex-1 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" data-preset-min="25" data-preset-name="Pomodoro" class="preset-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-panel border border-sky-500/60 text-sky-300 transition">Pomodoro (25 dk)</button>
+              <button type="button" data-preset-min="50" data-preset-name="Derin Odak" class="preset-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-panel border border-slate-700/70 hover:border-sky-500/60 text-slate-200 transition">Derin Odak (50 dk)</button>
+              <button type="button" data-preset-min="165" data-preset-name="TYT Deneme" class="preset-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-panel border border-slate-700/70 hover:border-sky-500/60 text-slate-200 transition">TYT (165 dk)</button>
+              <button type="button" data-preset-min="180" data-preset-name="AYT Deneme" class="preset-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-panel border border-slate-700/70 hover:border-sky-500/60 text-slate-200 transition">AYT (180 dk)</button>
+              <div class="flex items-center gap-1 ml-1">
+                <input id="input-custom-minutes" type="number" min="1" max="600" placeholder="dk" class="w-16 px-2 py-1.5 rounded-lg bg-abyss border border-slate-700 text-xs text-slate-200 focus:outline-none focus:border-sky-500" />
+                <button id="btn-set-custom-minutes" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-elevated hover:bg-slate-700 text-slate-200 border border-slate-700 transition">Ayarla</button>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <div class="text-right">
+                <div id="countdown-mode-name" class="text-[11px] text-slate-400">Pomodoro</div>
+                <div id="countdown-display" class="font-mono text-2xl font-bold tracking-wider text-sky-300">25:00</div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button id="btn-cd-start" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium flex items-center gap-1 transition">
+                  <i data-lucide="play" class="w-3.5 h-3.5"></i><span>Başlat</span>
+                </button>
+                <button id="btn-cd-pause" type="button" class="hidden px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-medium flex items-center gap-1 transition">
+                  <i data-lucide="pause" class="w-3.5 h-3.5"></i><span>Duraklat</span>
+                </button>
+                <button id="btn-cd-reset" type="button" class="px-2.5 py-1.5 rounded-lg bg-panel hover:bg-elevated border border-slate-700 text-slate-300 text-xs font-medium flex items-center gap-1 transition">
+                  <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i><span>Sıfırla</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MOTİVASYON & HEDEF ŞERİDİ (GÖZ YORMAYAN SAKİN ŞERİT)
+       ========================================================= -->
+  <div id="motivation-strip" class="max-w-[1680px] w-full mx-auto px-3 sm:px-5 pt-3">
+    <div class="glass-card border border-slate-800/70 rounded-xl px-3.5 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-sky-400 shrink-0"></i>
+        <p id="motivation-quote-text" class="text-xs text-slate-300 italic truncate sm:whitespace-normal"></p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
+        <!-- Mobilde hedefi görme/düzenleme -->
+        <button id="btn-edit-goal-mobile" type="button" class="md:hidden flex items-center gap-1 px-2 py-1 rounded-lg bg-panel border border-slate-700/80 text-[11px] text-amber-200">
+          <i data-lucide="flag" class="w-3 h-3 text-amber-400"></i>
+          <span id="mobile-goal-text" class="truncate max-w-[130px]">Hedefini Belirle</span>
+        </button>
+        <button id="btn-next-quote" type="button" class="px-2 py-1 rounded-lg bg-panel/80 hover:bg-elevated border border-slate-800 text-[11px] text-slate-400 hover:text-sky-300 flex items-center gap-1 transition" title="Yeni Motivasyon Sözü">
+          <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+          <span class="hidden sm:inline">Değiştir</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ANA KOKPİT DÜZENİ (3 SÜTUNLU RESPONSIVE YAPI)
+       ========================================================= -->
+  <!-- Mobil & Tablet Oynatma Listesi Arka Plan Perdesi -->
+  <div id="mobile-sidebar-backdrop" class="hidden fixed inset-0 z-30 bg-black/65 backdrop-blur-xs lg:hidden"></div>
+
+  <main id="main-grid" class="flex-1 max-w-[1680px] w-full mx-auto px-2.5 sm:px-5 py-3 grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 items-start">
+
+    <!-- =========================================================
+         MODÜL 1: SOL MENÜ (MOBİL/TABLETTE ÇEKMECE, MASAÜSTÜNDE SABİT)
+         ========================================================= -->
+    <aside id="left-sidebar" class="hidden lg:flex lg:col-span-3 fixed inset-y-0 left-0 z-40 w-80 max-w-[88vw] lg:static lg:w-auto lg:max-w-none lg:z-auto glass-card border-r lg:border border-slate-800/80 lg:rounded-2xl flex-col h-full lg:h-auto lg:max-h-[calc(100vh-7.5rem)] lg:sticky lg:top-[4.5rem]">
+      <div class="p-3.5 border-b border-slate-800/80">
+        <div class="flex items-center justify-between mb-2.5">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+            <i data-lucide="book-open" class="w-3.5 h-3.5 text-sky-400"></i>
+            <span>Ders Kategorileri</span>
+          </h2>
+          <div class="flex items-center gap-2">
+            <button id="btn-reset-defaults" type="button" class="text-[11px] text-slate-500 hover:text-slate-300 transition" title="Hazır listeleri varsayılana döndür">Sıfırla</button>
+            <button id="btn-close-mobile-sidebar" type="button" class="lg:hidden p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition" title="Kapat">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+        <div id="category-filters" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <div class="px-3.5 pt-3 pb-1.5">
+        <div class="relative">
+          <i data-lucide="search" class="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input id="playlist-search" type="text" placeholder="Playlist veya kanal ara..." class="w-full pl-8 pr-3 py-2 rounded-xl bg-abyss/90 border border-slate-800 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-sky-500/70 transition" />
+        </div>
+      </div>
+
+      <div id="playlist-container" class="p-3.5 space-y-2 overflow-y-auto flex-1"></div>
+    </aside>
+
+    <!-- =========================================================
+         MODÜL 2: MERKEZ - DİKKAT DAĞITMAYAN FOCUS PLAYER
+         ========================================================= -->
+    <section id="center-player-section" class="md:col-span-7 lg:col-span-5 flex flex-col gap-3">
+      <div class="glass-card border border-slate-800/90 rounded-2xl overflow-hidden">
+        <!-- Aktif Ders Başlık Çubuğu -->
+        <div class="px-4 py-3 border-b border-slate-800/80 flex items-center justify-between gap-3 bg-panel/50">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 mb-0.5">
+              <span id="player-category-badge" class="px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wide bg-sky-500/15 text-sky-300 border border-sky-500/25">Fizik</span>
+              <span id="player-type-badge" class="text-[11px] text-slate-400">Oynatma Listesi</span>
+            </div>
+            <h2 id="player-title" class="text-sm sm:text-base font-semibold text-slate-100 truncate">Ders Seçiniz</h2>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="btn-toggle-embed-domain" type="button" class="px-2.5 py-1.5 rounded-lg bg-abyss/90 hover:bg-elevated border border-slate-700/80 text-[11px] font-medium text-slate-300 transition" title="No-Cookie, Standart ve Alternatif oynatıcı modları arasında geçiş yap">
+              Mod: <span id="embed-domain-label" class="text-sky-300">No-Cookie</span>
+            </button>
+            <a id="btn-open-yt-external" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-abyss/90 hover:bg-elevated border border-slate-700/80 text-[11px] font-medium text-slate-300 hover:text-white flex items-center gap-1 transition" title="Videoyu yeni sekmede YouTube üzerinden aç">
+              <i data-lucide="external-link" class="w-3 h-3 text-rose-400"></i>
+              <span class="hidden sm:inline">YouTube</span>
+            </a>
+            <button id="btn-exit-cinema-inline" type="button" class="hidden px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 flex items-center gap-1">
+              <i data-lucide="minimize-2" class="w-3.5 h-3.5"></i>
+              <span>Odaktan Çık</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- YouTube Resmi Embed Alanı (16:9) -->
+        <div class="relative w-full aspect-video bg-abyss">
+          <iframe
+            id="yt-focus-iframe"
+            class="w-full h-full border-0"
+            src="about:blank"
+            title="YKSpace Odak Video Oynatıcı"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <!-- Oynatma Listesi Bölüm Kontrol Çubuğu -->
+        <div id="playlist-controls-bar" class="px-4 py-2.5 bg-panel/70 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <button id="btn-prev-video" type="button" class="px-2.5 py-1.5 rounded-lg bg-abyss hover:bg-elevated border border-slate-700/80 text-xs font-medium text-slate-200 flex items-center gap-1 transition">
+              <i data-lucide="skip-back" class="w-3.5 h-3.5"></i>
+              <span>Önceki</span>
+            </button>
+            <button id="btn-next-video" type="button" class="px-2.5 py-1.5 rounded-lg bg-abyss hover:bg-elevated border border-slate-700/80 text-xs font-medium text-slate-200 flex items-center gap-1 transition">
+              <span>Sonraki</span>
+              <i data-lucide="skip-forward" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <label for="input-episode-index" class="text-xs text-slate-400">Bölüm No:</label>
+            <div class="flex items-center gap-1">
+              <input id="input-episode-index" type="number" min="1" max="500" value="1" class="w-14 px-2 py-1 rounded-lg bg-abyss border border-slate-700 text-xs font-mono text-center text-slate-100 focus:outline-none focus:border-sky-500" />
+              <button id="btn-go-episode" type="button" class="px-2.5 py-1 rounded-lg bg-sky-600/20 hover:bg-sky-600/35 border border-sky-500/40 text-sky-300 text-xs font-medium transition">Git</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Video Altı Hızlı Bilgi -->
+      <div class="glass-card border border-slate-800/70 rounded-2xl px-4 py-2.5 flex items-center justify-between gap-3 text-xs text-slate-400">
+        <div class="flex items-center gap-2 min-w-0">
+          <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+          <span class="truncate">Dikkat dağıtıcılar gizlendi. Sorun olursa <strong class="text-slate-200">Mod</strong> veya <strong class="text-slate-200">YouTube</strong> butonunu kullan.</span>
+        </div>
+        <span id="player-channel-label" class="text-slate-300 font-medium truncate shrink-0"></span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MODÜL 4 & 5: SAĞ PANEL - TO-DO, YAPTIKLARIM & VİDEO/DERS NOTU
+         ========================================================= -->
+    <aside id="right-panel" class="md:col-span-5 lg:col-span-4 glass-card border border-slate-800/80 rounded-2xl flex flex-col min-h-[420px] md:max-h-[calc(100vh-7.5rem)] md:sticky md:top-[4.5rem]">
+      <!-- Günlük İlerleme Çubuğu -->
+      <div class="px-3.5 pt-3 pb-2 border-b border-slate-800/60">
+        <div class="flex items-center justify-between text-[11px] mb-1.5">
+          <span class="text-slate-400 font-medium">Günlük Görev İlerlemesi</span>
+          <span id="daily-progress-text" class="font-mono text-emerald-300 font-semibold">0 / 0 (%0)</span>
+        </div>
+        <div class="w-full h-1.5 rounded-full bg-abyss overflow-hidden border border-slate-800/80">
+          <div id="daily-progress-bar" class="h-full bg-gradient-to-r from-sky-500 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Sağ Panel Sekmeleri -->
+      <div class="p-2 border-b border-slate-800/80 grid grid-cols-3 gap-1 bg-panel/40">
+        <button id="right-tab-todo" type="button" class="right-tab-btn px-2 py-2 rounded-xl text-xs font-medium bg-sky-600 text-white flex items-center justify-center gap-1.5 transition">
+          <i data-lucide="list-todo" class="w-3.5 h-3.5"></i>
+          <span>Yapılacaklar</span>
+          <span id="badge-todo-count" class="px-1.5 py-0.2 rounded-full bg-black/25 text-[10px]">0</span>
+        </button>
+        <button id="right-tab-done" type="button" class="right-tab-btn px-2 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 flex items-center justify-center gap-1.5 transition">
+          <i data-lucide="check-square" class="w-3.5 h-3.5"></i>
+          <span>Yaptıklarım</span>
+          <span id="badge-done-count" class="px-1.5 py-0.2 rounded-full bg-slate-800 text-[10px]">0</span>
+        </button>
+        <button id="right-tab-notes" type="button" class="right-tab-btn px-2 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 flex items-center justify-center gap-1.5 transition">
+          <i data-lucide="notebook-pen" class="w-3.5 h-3.5"></i>
+          <span>Notlar</span>
+        </button>
+      </div>
+
+      <!-- 4A. YAPILACAKLAR (TO-DO) SEKMESİ -->
+      <div id="right-view-todo" class="p-3.5 flex flex-col gap-3 flex-1 overflow-hidden">
+        <form id="form-add-todo" class="space-y-2">
+          <input id="input-todo-text" type="text" required placeholder="Örn: Eyüp B. Türev 3 video, 40 paragraf..." class="w-full px-3 py-2 rounded-xl bg-abyss border border-slate-700/80 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-500 transition" />
+          <div class="flex items-center gap-2">
+            <select id="select-todo-subject" class="flex-1 px-2.5 py-1.5 rounded-xl bg-abyss border border-slate-700/80 text-xs text-slate-200 focus:outline-none focus:border-sky-500">
+              <option value="Matematik">Matematik</option>
+              <option value="Geometri">Geometri</option>
+              <option value="Fizik">Fizik</option>
+              <option value="Kimya">Kimya</option>
+              <option value="Biyoloji">Biyoloji</option>
+              <option value="Türkçe / Paragraf">Türkçe / Paragraf</option>
+              <option value="Genel">Genel</option>
+            </select>
+            <select id="select-todo-priority" class="px-2.5 py-1.5 rounded-xl bg-abyss border border-slate-700/80 text-xs text-slate-200 focus:outline-none focus:border-sky-500">
+              <option value="high">Yüksek Öncelik</option>
+              <option value="medium" selected>Orta Öncelik</option>
+              <option value="low">Düşük</option>
+            </select>
+            <button type="submit" class="px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-medium transition shrink-0">Ekle</button>
+          </div>
+        </form>
+
+        <div id="todo-list-container" class="flex-1 overflow-y-auto space-y-2 pr-1"></div>
+      </div>
+
+      <!-- 4B. BUGÜN YAPTIKLARIM (TAMAMLANANLAR) SEKMESİ -->
+      <div id="right-view-done" class="hidden p-3.5 flex flex-col gap-3 flex-1 overflow-hidden">
+        <form id="form-add-done-direct" class="flex items-center gap-2">
+          <input id="input-done-direct" type="text" required placeholder="Ekstra tamamladığın işi ekle..." class="flex-1 px-3 py-1.5 rounded-xl bg-abyss border border-slate-700/80 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+          <select id="select-done-subject" class="px-2 py-1.5 rounded-xl bg-abyss border border-slate-700/80 text-xs text-slate-200 focus:outline-none focus:border-emerald-500">
+            <option value="Genel">Genel</option>
+            <option value="Matematik">Matematik</option>
+            <option value="Geometri">Geometri</option>
+            <option value="Fizik">Fizik</option>
+            <option value="Kimya">Kimya</option>
+            <option value="Biyoloji">Biyoloji</option>
+            <option value="Türkçe / Paragraf">Türkçe</option>
+          </select>
+          <button type="submit" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium transition shrink-0">Ekle</button>
+        </form>
+
+        <div id="done-list-container" class="flex-1 overflow-y-auto space-y-2 pr-1"></div>
+
+        <div class="pt-2 border-t border-slate-800/80 flex items-center gap-2">
+          <button id="btn-copy-summary" type="button" class="flex-1 py-2 px-3 rounded-xl bg-panel hover:bg-elevated border border-slate-700 text-xs font-medium text-slate-200 flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="copy" class="w-3.5 h-3.5 text-sky-400"></i>
+            <span>Özeti Kopyala</span>
+          </button>
+          <button id="btn-download-summary" type="button" class="flex-1 py-2 px-3 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-xs font-medium text-emerald-300 flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Özeti İndir (.txt)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 5. NOT DEFTERİ: VİDEO ÖZEL NOTU & DERS NOTLARI -->
+      <div id="right-view-notes" class="hidden p-3.5 flex flex-col gap-2.5 flex-1 overflow-hidden">
+        <!-- Alt Sekme: Bu Videoya Ait Not vs Genel Ders Notu -->
+        <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-abyss border border-slate-800">
+          <button id="note-mode-video" type="button" class="px-2 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 text-white transition flex items-center justify-center gap-1">
+            <i data-lucide="video" class="w-3.5 h-3.5"></i>
+            <span>Bu Videoya Ait Not</span>
+          </button>
+          <button id="note-mode-subject" type="button" class="px-2 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 transition flex items-center justify-center gap-1">
+            <i data-lucide="book" class="w-3.5 h-3.5"></i>
+            <span>Ders Notları</span>
+          </button>
+        </div>
+
+        <!-- Aktif Video Bilgisi (Video Not Modunda) -->
+        <div id="video-note-header" class="px-2.5 py-2 rounded-xl bg-indigo-950/30 border border-indigo-500/25 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-[10px] uppercase tracking-wider text-indigo-300 font-semibold">Videoya Özel Kayıt</div>
+            <div id="video-note-context" class="text-xs text-slate-200 truncate font-medium">Ders - Bölüm 1</div>
+          </div>
+          <button id="btn-save-video-note" type="button" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium flex items-center gap-1 shrink-0 transition">
+            <i data-lucide="save" class="w-3.5 h-3.5"></i>
+            <span>Kaydet</span>
+          </button>
+        </div>
+
+        <!-- Ders Seçici (Genel Ders Not Modunda) -->
+        <div id="subject-note-header" class="hidden flex items-center justify-between gap-2">
+          <select id="select-note-subject" class="flex-1 px-2.5 py-1.5 rounded-xl bg-abyss border border-slate-700/80 text-xs font-medium text-slate-200 focus:outline-none focus:border-sky-500">
+            <option value="Fizik">Fizik Notları</option>
+            <option value="Biyoloji">Biyoloji Notları</option>
+            <option value="Kimya">Kimya Notları</option>
+            <option value="Matematik">Matematik Notları</option>
+            <option value="Geometri">Geometri Notları</option>
+            <option value="Genel">Genel YKS Notları</option>
+          </select>
+          <button id="btn-insert-timestamp" type="button" class="px-2.5 py-1.5 rounded-xl bg-indigo-600/25 hover:bg-indigo-600/40 border border-indigo-500/40 text-indigo-300 text-xs font-medium flex items-center gap-1 transition" title="Aktif ders, bölüm ve saati nota ekle">
+            <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+            <span>Zaman Damgası</span>
+          </button>
+        </div>
+
+        <textarea id="textarea-notes" rows="11" placeholder="Bu videoya özel notlarını buraya al... İlgili videoya geri döndüğünde notun otomatik açılır." class="flex-1 w-full p-3 rounded-xl bg-abyss border border-slate-700/80 text-xs sm:text-sm leading-relaxed text-slate-200 placeholder-slate-500 resize-none focus:outline-none focus:border-sky-500"></textarea>
+
+        <div class="flex items-center justify-between gap-2 pt-0.5">
+          <span id="note-save-status" class="text-[11px] text-slate-500">Otomatik kaydedildi</span>
+          <div class="flex items-center gap-1.5">
+            <button id="btn-download-note-txt" type="button" class="px-2.5 py-1.5 rounded-xl bg-panel hover:bg-elevated border border-slate-700 text-xs font-medium text-slate-200 transition">.txt İndir</button>
+            <button id="btn-download-note-md" type="button" class="px-2.5 py-1.5 rounded-xl bg-sky-600/20 hover:bg-sky-600/35 border border-sky-500/40 text-xs font-medium text-sky-300 transition">.md İndir</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- =========================================================
+       MODAL 1: YENİ PLAYLIST / VİDEO EKLEME & DÜZENLEME
+       ========================================================= -->
+  <div id="modal-playlist" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card border border-slate-700/80 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+        <h3 id="modal-playlist-title" class="text-base font-semibold text-slate-100">Yeni Playlist / Video Ekle</h3>
+        <button id="btn-close-playlist-modal" type="button" class="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="form-playlist" class="p-5 space-y-4">
+        <input type="hidden" id="input-pl-id" value="" />
+        <div>
+          <label for="input-pl-title" class="block text-xs font-medium text-slate-300 mb-1">Başlık</label>
+          <input id="input-pl-title" type="text" required placeholder="Örn: AYT Matematik Türev Kampı" class="w-full px-3 py-2 rounded-xl bg-abyss border border-slate-700 text-sm text-slate-100 focus:outline-none focus:border-sky-500" />
+        </div>
+        <div>
+          <label for="input-pl-url" class="block text-xs font-medium text-slate-300 mb-1">YouTube Playlist veya Video Linki</label>
+          <input id="input-pl-url" type="text" required placeholder="https://www.youtube.com/playlist?list=... veya youtu.be/..." class="w-full px-3 py-2 rounded-xl bg-abyss border border-slate-700 text-sm text-slate-100 focus:outline-none focus:border-sky-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="select-pl-category" class="block text-xs font-medium text-slate-300 mb-1">Ders Kategorisi</label>
+            <select id="select-pl-category" class="w-full px-3 py-2 rounded-xl bg-abyss border border-slate-700 text-sm text-slate-100 focus:outline-none focus:border-sky-500">
+              <option value="Fizik">Fizik</option>
+              <option value="Biyoloji">Biyoloji</option>
+              <option value="Kimya">Kimya</option>
+              <option value="Matematik">Matematik</option>
+              <option value="Geometri">Geometri</option>
+              <option value="Özel Listelerim" selected>Özel Listelerim</option>
+            </select>
+          </div>
+          <div>
+            <label for="input-pl-channel" class="block text-xs font-medium text-slate-300 mb-1">Kanal / Eğitmen</label>
+            <input id="input-pl-channel" type="text" placeholder="Örn: Eyüp B." class="w-full px-3 py-2 rounded-xl bg-abyss border border-slate-700 text-sm text-slate-100 focus:outline-none focus:border-sky-500" />
+          </div>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button id="btn-cancel-playlist-modal" type="button" class="px-4 py-2 rounded-xl bg-panel hover:bg-elevated border border-slate-700 text-xs font-medium text-slate-300 transition">İptal</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-medium transition">Kaydet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: HEDEFİM DÜZENLEME
+       ========================================================= -->
+  <div id="modal-goal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card border border-slate-700/80 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+        <h3 class="text-base font-semibold text-slate-100 flex items-center gap-2">
+          <i data-lucide="flag" class="w-4 h-4 text-amber-400"></i>
+          <span>YKS Hedefini Belirle</span>
+        </h3>
+        <button id="btn-close-goal-modal" type="button" class="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="form-goal" class="p-5 space-y-4">
+        <div>
+          <label for="input-goal-text" class="block text-xs font-medium text-slate-300 mb-1.5">Hedef Üniversite / Bölüm / Sıralama</label>
+          <input id="input-goal-text" type="text" required maxlength="60" placeholder="Örn: İTÜ Bilgisayar • İlk 3.000" class="w-full px-3 py-2.5 rounded-xl bg-abyss border border-slate-700 text-sm text-slate-100 focus:outline-none focus:border-amber-400" />
+          <p class="text-[11px] text-slate-500 mt-1.5">Bu hedef üst barda her an görünür kalır ve sana yön verir.</p>
+        </div>
+        <div class="flex items-center justify-end gap-2">
+          <button id="btn-cancel-goal-modal" type="button" class="px-4 py-2 rounded-xl bg-panel hover:bg-elevated border border-slate-700 text-xs font-medium text-slate-300 transition">İptal</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-medium transition">Hedefi Kaydet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: KİŞİSELLEŞTİRME & TEMA SEÇİCİ
+       ========================================================= -->
+  <div id="modal-theme" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card border border-slate-700/80 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+        <h3 class="text-base font-semibold text-slate-100 flex items-center gap-2">
+          <i data-lucide="palette" class="w-4 h-4 text-sky-400"></i>
+          <span>YKSpace Görünümünü Kişiselleştir</span>
+        </h3>
+        <button id="btn-close-theme-modal" type="button" class="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div>
+          <p class="text-xs font-medium text-slate-300 mb-2.5">Göz Yormayan Karanlık Tema Paleti</p>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" data-theme-choice="space" class="theme-choice-btn p-3 rounded-xl border border-slate-700 bg-[#0b1120] text-left hover:border-sky-400 transition">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="w-3 h-3 rounded-full bg-sky-400"></span>
+                <span class="text-xs font-semibold text-slate-100">Derin Uzay</span>
+              </div>
+              <p class="text-[11px] text-slate-400">Varsayılan koyu lacivert</p>
+            </button>
+            <button type="button" data-theme-choice="indigo" class="theme-choice-btn p-3 rounded-xl border border-slate-700 bg-[#0f1024] text-left hover:border-indigo-400 transition">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="w-3 h-3 rounded-full bg-indigo-400"></span>
+                <span class="text-xs font-semibold text-slate-100">Gece İndigo</span>
+              </div>
+              <p class="text-[11px] text-slate-400">Yumuşak mor-lacivert</p>
+            </button>
+            <button type="button" data-theme-choice="emerald" class="theme-choice-btn p-3 rounded-xl border border-slate-700 bg-[#091716] text-left hover:border-emerald-400 transition">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                <span class="text-xs font-semibold text-slate-100">Zümrüt Odak</span>
+              </div>
+              <p class="text-[11px] text-slate-400">Dinlendirici koyu yeşil</p>
+            </button>
+            <button type="button" data-theme-choice="slate" class="theme-choice-btn p-3 rounded-xl border border-slate-700 bg-[#12141c] text-left hover:border-slate-400 transition">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="w-3 h-3 rounded-full bg-slate-400"></span>
+                <span class="text-xs font-semibold text-slate-100">Sıcak Kömür</span>
+              </div>
+              <p class="text-[11px] text-slate-400">Nötr minimal gri</p>
+            </button>
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between">
+          <span class="text-xs text-slate-300">Motivasyon Şeridini Göster</span>
+          <button id="btn-toggle-motivation-vis" type="button" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-medium transition">Açık</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST BİLDİRİM ALANI -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    /* =========================================================
+       1. SABİTLER, MOTİVASYON SÖZLERİ & VARSAYILAN LİSTELER
+       ========================================================= */
+    const STORAGE_KEY = 'ykspace_portal_v2';
+
+    const CATEGORIES = ['Tümü', 'Fizik', 'Biyoloji', 'Kimya', 'Matematik', 'Geometri', 'Özel Listelerim'];
+
+    const SUBJECT_BADGE_STYLES = {
+      'Fizik': 'bg-sky-500/15 text-sky-300 border-sky-500/25',
+      'Biyoloji': 'bg-emerald-500/15 text-emerald-300 border-emerald-500/25',
+      'Kimya': 'bg-violet-500/15 text-violet-300 border-violet-500/25',
+      'Matematik': 'bg-indigo-500/15 text-indigo-300 border-indigo-500/25',
+      'Geometri': 'bg-amber-500/15 text-amber-300 border-amber-500/25',
+      'Özel Listelerim': 'bg-rose-500/15 text-rose-300 border-rose-500/25',
+      'Türkçe / Paragraf': 'bg-teal-500/15 text-teal-300 border-teal-500/25',
+      'Genel': 'bg-slate-700/60 text-slate-300 border-slate-600/40'
+    };
+
+    const MOTIVATION_QUOTES = [
+      'Yıldızlara ulaşmak için önce yerçekimini yenmen gerekir; bugünkü her soru bir itki gücüdür.',
+      'Büyük sıçramalar, kimsenin görmediği sessiz çalışma saatlerinde hazırlanır.',
+      'Bir konuyu anlamadığında durma; tam da orada beynin yeni bağlantılar kuruyor.',
+      'Mükemmel günü bekleme; elindeki 45 dakikayı en iyi şekilde değerlendir.',
+      'Disiplin, motivasyonun bittiği yerde seni hedefine taşıyan yegane yakıttır.',
+      'Bugün çözdüğün tek bir zor soru, sınav sabahı sana onlarca sıra kazandırabilir.',
+      'Yörüngeye oturmak zaman alır; ama bir kez oturdun mu durdurulamazsın.',
+      'Hata yaptığın sorular düşmanın değil, sınavdan önce seni uyaran en iyi öğretmenlerindir.',
+      'Küçük ama tutarlı adımlar, düzensiz dev adımlardan her zaman daha uzağa gider.',
+      'Gelecekteki sen, bugün pes etmediğin için sana teşekkür edecek.',
+      'Odaklanmak, "hayır" diyebilme sanatıdır; dikkatini çalan her şeye kapıyı kapat.',
+      'Zorluk seviyesi arttıkça rakiplerin azalır. Tam da burası senin alanın.',
+      'Her yeni gün, netlerini bir basamak yukarı taşımak için taze bir başlangıçtır.',
+      'Sabırla sulanan tohum, bir gecede değil ama mutlaka vaktinde filizlenir.',
+      'Yorulduğunda dinlen ama asla yörüngeden çıkma.',
+      'Başarı, her gün tekrarlanan küçük çabaların toplamıdır.',
+      'Karanlık ne kadar derinse, yıldızlar o kadar parlak görünür. Çalışmaya devam et.',
+      'Şu an harcadığın emek, hayalindeki kampüsün kapısını açacak anahtardır.',
+      'Kendinle yarış; dünkü halinden %1 daha iyi olman yeterli.',
+      'Planlı bir saat, dağınık geçen beş saatten daha değerlidir.',
+      'En uzun yolculuklar bile tek bir adımla başlar; şimdi sıradaki videoyu aç.',
+      'Zihnini sustur, sadece önündeki soruya ve şu ana odaklan.'
+    ];
+
+    const DEFAULT_PLAYLISTS = [
+      { id: 'pl-1', title: 'YKS Biyoloji Kampı (Liste 1)', channel: 'Hazır YKS Listesi', category: 'Biyoloji', type: 'playlist', ytId: 'PLAdrMA6Aq8In_FSQRe6YwN3_PlYA86F1g', url: 'https://youtube.com/playlist?list=PLAdrMA6Aq8In_FSQRe6YwN3_PlYA86F1g', isDefault: true },
+      { id: 'pl-2', title: 'YKS Geometri Kampı (Liste 2)', channel: 'Hazır YKS Listesi', category: 'Geometri', type: 'playlist', ytId: 'PLyiXTl2rW_wrZGIFdO99RnVKVUjhrtPyK', url: 'https://www.youtube.com/playlist?list=PLyiXTl2rW_wrZGIFdO99RnVKVUjhrtPyK', isDefault: true },
+      { id: 'pl-3', title: 'YKS Fen / Biyoloji Seçkisi (Liste 3)', channel: 'Hazır YKS Listesi', category: 'Biyoloji', type: 'playlist', ytId: 'PLfEqAmKijw1I', url: 'https://youtube.com/playlist?list=PLfEqAmKijw1I&si=xcZOAhzYaOjleY00', isDefault: true },
+      { id: 'pl-4', title: 'YKS Matematik Kampı (Liste 4)', channel: 'Eyüp B. Matematik Geometri', category: 'Matematik', type: 'playlist', ytId: 'PLto0Y-Oz3y1of5PHEoL9WTJaGaoi4CyCW', url: 'https://www.youtube.com/playlist?list=PLto0Y-Oz3y1of5PHEoL9WTJaGaoi4CyCW', isDefault: true },
+      { id: 'pl-5', title: 'AYT Kimya Kampı (Liste 5)', channel: 'Kimya Adası', category: 'Kimya', type: 'playlist', ytId: 'PLSpJ0wMFysE7JTUzkKlyDM55XAwxIyQFi', url: 'https://www.youtube.com/playlist?list=PLSpJ0wMFysE7JTUzkKlyDM55XAwxIyQFi', isDefault: true },
+      { id: 'pl-6', title: 'AYT Fizik 2. Kitap Kampı 2027', channel: 'Altuğ Güneş FİZİK', category: 'Fizik', type: 'playlist', ytId: 'PLjMK0Mww73CfxObplCo_1Urjv7ouZV_oq', url: 'https://www.youtube.com/playlist?list=PLjMK0Mww73CfxObplCo_1Urjv7ouZV_oq', isDefault: true },
+      { id: 'pl-7', title: 'AYT Fizik 1. Kitap Kampı 2027', channel: 'Altuğ Güneş FİZİK', category: 'Fizik', type: 'playlist', ytId: 'PLjMK0Mww73CfgK0QbkoraX2iJEMNamOP5', url: 'https://www.youtube.com/playlist?list=PLjMK0Mww73CfgK0QbkoraX2iJEMNamOP5', isDefault: true },
+      { id: 'pl-8', title: '45 Günde TYT Fizik 2027 Kampı', channel: 'Altuğ Güneş FİZİK', category: 'Fizik', type: 'playlist', ytId: 'PLjMK0Mww73Cc4v8HI329cVSd7U4cMAEVZ', url: 'https://www.youtube.com/playlist?list=PLjMK0Mww73Cc4v8HI329cVSd7U4cMAEVZ', isDefault: true },
+      { id: 'pl-9', title: '2027 TYT Kimya Kampı', channel: 'Kimya Adası', category: 'Kimya', type: 'playlist', ytId: 'PLSpJ0wMFysE4SGW-ksLiQHLqoEiTBjDvA', url: 'https://www.youtube.com/playlist?list=PLSpJ0wMFysE4SGW-ksLiQHLqoEiTBjDvA', isDefault: true },
+      { id: 'pl-10', title: 'AYT Gelişiyorum (Matematik)', channel: 'Eyüp B. Matematik Geometri', category: 'Matematik', type: 'playlist', ytId: 'PLto0Y-Oz3y1p6V4gjNABFLHzGP8TxmQTq', url: 'https://www.youtube.com/playlist?list=PLto0Y-Oz3y1p6V4gjNABFLHzGP8TxmQTq', isDefault: true }
+    ];
+
+    function getTodayDateKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function createInitialState() {
+      return {
+        playlists: JSON.parse(JSON.stringify(DEFAULT_PLAYLISTS)),
+        activeCategory: 'Tümü',
+        activePlaylistId: 'pl-8',
+        episodeIndex: 1,
+        embedDomain: 'nocookie',
+        theme: 'space',
+        showMotivation: true,
+        userGoal: 'Hedefini Belirle (Örn: İlk 5.000)',
+        todos: [
+          { id: 'td-1', text: 'TYT Fizik / Matematik kampından 2 video izle', subject: 'Fizik', priority: 'high' },
+          { id: 'td-2', text: '40 Paragraf sorusu çöz (süreli)', subject: 'Türkçe / Paragraf', priority: 'medium' }
+        ],
+        doneByDate: {},
+        dailyStudySecondsByDate: {},
+        notesBySubject: { Fizik: '', Biyoloji: '', Kimya: '', Matematik: '', Geometri: '', Genel: '' },
+        videoNotes: {}, // Anahtar: `${playlistId}_ep_${episodeIndex}` -> { text, updatedAt }
+        activeNoteMode: 'video', // 'video' | 'subject'
+        activeNoteSubject: 'Fizik'
+      };
+    }
+
+    let state = createInitialState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('yks_focus_portal_v1');
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          state = {
+            ...createInitialState(),
+            ...parsed,
+            notesBySubject: { ...createInitialState().notesBySubject, ...(parsed.notesBySubject || {}) },
+            videoNotes: { ...(parsed.videoNotes || {}) }
+          };
+          if (!Array.isArray(state.playlists) || state.playlists.length === 0) {
+            state.playlists = JSON.parse(JSON.stringify(DEFAULT_PLAYLISTS));
+          }
+        }
+      } catch (e) {
+        console.warn('localStorage okuma hatası:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('localStorage yazma hatası:', e);
+      }
+    }
+
+    /* =========================================================
+       2. YARDIMCI FONKSİYONLAR
+       ========================================================= */
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        info: 'bg-panel border-sky-500/40 text-sky-200',
+        success: 'bg-panel border-emerald-500/40 text-emerald-200',
+        warn: 'bg-panel border-amber-500/40 text-amber-200',
+        error: 'bg-panel border-rose-500/40 text-rose-200'
+      };
+      toast.className = `pointer-events-auto px-3.5 py-2.5 rounded-xl border shadow-lg text-xs font-medium flex items-center gap-2 transition-opacity duration-300 ${colors[type] || colors.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.classList.add('opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    function parseYouTubeUrl(rawUrl) {
+      const urlStr = rawUrl.trim();
+      try {
+        const u = new URL(urlStr.startsWith('http') ? urlStr : `https://${urlStr}`);
+        const listId = u.searchParams.get('list');
+        if (listId) return { type: 'playlist', ytId: listId };
+        const vId = u.searchParams.get('v');
+        if (vId) return { type: 'video', ytId: vId };
+        if (u.hostname.includes('youtu.be')) {
+          const pathId = u.pathname.replace('/', '').split('/')[0];
+          if (pathId) return { type: 'video', ytId: pathId };
+        }
+        if (u.pathname.includes('/embed/')) {
+          const seg = u.pathname.split('/embed/')[1]?.split('/')[0];
+          if (seg && seg !== 'videoseries') return { type: 'video', ytId: seg };
+        }
+        if (u.pathname.includes('/shorts/')) {
+          const seg = u.pathname.split('/shorts/')[1]?.split('/')[0];
+          if (seg) return { type: 'video', ytId: seg };
+        }
+      } catch (_) {
+        if (/^PL[a-zA-Z0-9_-]{8,}$/.test(urlStr)) return { type: 'playlist', ytId: urlStr };
+        if (/^[a-zA-Z0-9_-]{11}$/.test(urlStr)) return { type: 'video', ytId: urlStr };
+      }
+      return null;
+    }
+
+    function copyTextSafely(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('Günün özeti panoya kopyalandı!', 'success');
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Günün özeti panoya kopyalandı!', 'success');
+      } catch (err) {
+        showToast('Kopyalama başarısız oldu.', 'error');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function downloadTextFile(filename, content) {
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /* =========================================================
+       3. TEMA, HEDEF & SÜREKLİ DEĞİŞEN MOTİVASYON SÖZLERİ
+       ========================================================= */
+    let currentQuoteIndex = Math.floor(Math.random() * MOTIVATION_QUOTES.length);
+
+    function applyTheme(themeName) {
+      state.theme = themeName || 'space';
+      document.body.setAttribute('data-theme', state.theme);
+      document.querySelectorAll('.theme-choice-btn').forEach(btn => {
+        const active = btn.dataset.themeChoice === state.theme;
+        btn.classList.toggle('ring-2', active);
+        btn.classList.toggle('ring-sky-400', active);
+      });
+    }
+
+    function renderGoal() {
+      const text = state.userGoal || 'Hedefini Belirle';
+      document.getElementById('header-goal-text').textContent = text;
+      document.getElementById('mobile-goal-text').textContent = text;
+    }
+
+    function showNextQuote() {
+      currentQuoteIndex = (currentQuoteIndex + 1) % MOTIVATION_QUOTES.length;
+      document.getElementById('motivation-quote-text').textContent = `"${MOTIVATION_QUOTES[currentQuoteIndex]}"`;
+    }
+
+    function renderMotivationVisibility() {
+      const strip = document.getElementById('motivation-strip');
+      const btn = document.getElementById('btn-toggle-motivation-vis');
+      const visible = state.showMotivation !== false;
+      strip.classList.toggle('hidden', !visible);
+      btn.textContent = visible ? 'Açık' : 'Kapalı';
+      btn.className = `px-3 py-1.5 rounded-lg text-xs font-medium transition ${visible ? 'bg-sky-600 text-white' : 'bg-panel border border-slate-700 text-slate-400'}`;
+    }
+
+    /* =========================================================
+       4. MODÜL 1 & 2: PLAYLIST RENDER & FOCUS PLAYER
+       ========================================================= */
+    function renderCategories() {
+      const container = document.getElementById('category-filters');
+      container.innerHTML = '';
+      CATEGORIES.forEach(cat => {
+        const isActive = state.activeCategory === cat;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `px-2.5 py-1 rounded-lg text-xs font-medium transition ${
+          isActive
+            ? 'bg-sky-600 text-white shadow-sm shadow-sky-900/40'
+            : 'bg-panel/80 text-slate-300 hover:bg-elevated border border-slate-800'
+        }`;
+        btn.textContent = cat;
+        btn.addEventListener('click', () => {
+          state.activeCategory = cat;
+          saveState();
+          renderCategories();
+          renderPlaylists();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function hasAnyVideoNote(playlistId) {
+      return Object.keys(state.videoNotes || {}).some(k => k.startsWith(`${playlistId}_ep_`) && state.videoNotes[k]?.text?.trim());
+    }
+
+    function renderPlaylists() {
+      const container = document.getElementById('playlist-container');
+      const query = document.getElementById('playlist-search').value.trim().toLowerCase();
+      container.innerHTML = '';
+
+      const filtered = state.playlists.filter(pl => {
+        const catMatch = state.activeCategory === 'Tümü' || pl.category === state.activeCategory;
+        const qMatch = !query || pl.title.toLowerCase().includes(query) || (pl.channel || '').toLowerCase().includes(query) || pl.category.toLowerCase().includes(query);
+        return catMatch && qMatch;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="text-center py-8 px-3 text-xs text-slate-500">Bu kategoride liste bulunamadı.<br/>"Playlist / Video" butonuyla ekleyebilirsin.</div>`;
+        return;
+      }
+
+      filtered.forEach(pl => {
+        const isSelected = pl.id === state.activePlaylistId;
+        const badgeStyle = SUBJECT_BADGE_STYLES[pl.category] || SUBJECT_BADGE_STYLES['Genel'];
+        const hasNote = hasAnyVideoNote(pl.id);
+        const card = document.createElement('div');
+        card.className = `group rounded-xl p-3 border transition cursor-pointer ${
+          isSelected
+            ? 'bg-sky-950/45 border-sky-500/60 shadow-md shadow-sky-950/30'
+            : 'bg-panel/60 border-slate-800/80 hover:border-slate-700 hover:bg-elevated/60'
+        }`;
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 mb-1">
+                <span class="px-1.5 py-0.5 rounded-md text-[10px] font-semibold border ${badgeStyle}">${escapeHtml(pl.category)}</span>
+                <span class="text-[10px] text-slate-500">${pl.type === 'playlist' ? 'Liste' : 'Video'}</span>
+                ${hasNote ? '<span class="px-1.5 py-0.5 rounded text-[10px] bg-indigo-500/20 text-indigo-300" title="Kayıtlı video notu var">Notlu</span>' : ''}
+              </div>
+              <h3 class="text-xs sm:text-sm font-medium text-slate-100 leading-snug line-clamp-2">${escapeHtml(pl.title)}</h3>
+              <p class="text-[11px] text-slate-400 mt-0.5 truncate">${escapeHtml(pl.channel || 'YouTube')}</p>
+            </div>
+            <div class="flex items-center gap-1 opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition shrink-0">
+              <button type="button" data-action="edit" class="p-1 rounded-lg hover:bg-slate-700 text-slate-400 hover:text-sky-300" title="Düzenle">
+                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+              </button>
+              <button type="button" data-action="delete" class="p-1 rounded-lg hover:bg-slate-700 text-slate-400 hover:text-rose-400" title="Sil">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+        `;
+
+        card.addEventListener('click', (e) => {
+          const actionBtn = e.target.closest('button[data-action]');
+          if (actionBtn) {
+            e.stopPropagation();
+            const act = actionBtn.dataset.action;
+            if (act === 'edit') openPlaylistModal(pl);
+            if (act === 'delete') deletePlaylist(pl.id);
+            return;
+          }
+          selectPlaylist(pl.id);
+        });
+
+        container.appendChild(card);
+      });
+      lucide.createIcons();
+    }
+
+    function toggleMobileSidebar(forceClose = false) {
+      const sidebar = document.getElementById('left-sidebar');
+      const backdrop = document.getElementById('mobile-sidebar-backdrop');
+      const shouldOpen = forceClose ? false : sidebar.classList.contains('hidden');
+      sidebar.classList.toggle('hidden', !shouldOpen);
+      sidebar.classList.toggle('flex', shouldOpen);
+      backdrop.classList.toggle('hidden', !shouldOpen);
+    }
+
+    function selectPlaylist(id) {
+      state.activePlaylistId = id;
+      state.episodeIndex = 1;
+      saveState();
+      renderPlaylists();
+      loadActivePlayer();
+      loadActiveNote();
+      if (window.innerWidth < 1024) {
+        toggleMobileSidebar(true);
+      }
+    }
+
+    function loadActivePlayer() {
+      const pl = state.playlists.find(p => p.id === state.activePlaylistId) || state.playlists[0];
+      if (!pl) return;
+      state.activePlaylistId = pl.id;
+
+      const catBadge = document.getElementById('player-category-badge');
+      catBadge.textContent = pl.category;
+      catBadge.className = `px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wide border ${SUBJECT_BADGE_STYLES[pl.category] || SUBJECT_BADGE_STYLES['Genel']}`;
+
+      document.getElementById('player-title').textContent = pl.title;
+      document.getElementById('player-type-badge').textContent = pl.type === 'playlist' ? 'Oynatma Listesi' : 'Tekil Video';
+      document.getElementById('player-channel-label').textContent = pl.channel || '';
+      document.getElementById('btn-open-yt-external').href = pl.url || `https://www.youtube.com/${pl.type === 'playlist' ? 'playlist?list=' : 'watch?v='}${encodeURIComponent(pl.ytId)}`;
+
+      const mode = state.embedDomain || 'nocookie';
+      const modeLabels = { nocookie: 'No-Cookie', standard: 'Standart', listtype: 'Alternatif' };
+      document.getElementById('embed-domain-label').textContent = modeLabels[mode] || 'No-Cookie';
+      const baseHost = mode === 'standard' ? 'https://www.youtube.com' : 'https://www.youtube-nocookie.com';
+
+      const controlsBar = document.getElementById('playlist-controls-bar');
+      const iframe = document.getElementById('yt-focus-iframe');
+      const epInput = document.getElementById('input-episode-index');
+
+      const originParam = (window.location && window.location.origin && window.location.origin.startsWith('http'))
+        ? `&origin=${encodeURIComponent(window.location.origin)}`
+        : '';
+
+      if (pl.type === 'playlist') {
+        controlsBar.classList.remove('hidden');
+        const idx = Math.max(1, parseInt(state.episodeIndex || 1, 10));
+        epInput.value = idx;
+        const indexParam = idx > 1 ? `&index=${idx - 1}` : '';
+        if (mode === 'listtype') {
+          iframe.src = `${baseHost}/embed?listType=playlist&list=${encodeURIComponent(pl.ytId)}${indexParam}&rel=0&modestbranding=1${originParam}`;
+        } else {
+          iframe.src = `${baseHost}/embed/videoseries?list=${encodeURIComponent(pl.ytId)}${indexParam}&rel=0&modestbranding=1${originParam}`;
+        }
+      } else {
+        controlsBar.classList.add('hidden');
+        iframe.src = `${baseHost}/embed/${encodeURIComponent(pl.ytId)}?rel=0&modestbranding=1${originParam}`;
+      }
+      loadActiveNote();
+    }
+
+    function deletePlaylist(id) {
+      if (state.playlists.length <= 1) {
+        showToast('En az bir oynatma listesi kalmalıdır.', 'warn');
+        return;
+      }
+      state.playlists = state.playlists.filter(p => p.id !== id);
+      if (state.activePlaylistId === id) {
+        state.activePlaylistId = state.playlists[0].id;
+        state.episodeIndex = 1;
+      }
+      saveState();
+      renderPlaylists();
+      loadActivePlayer();
+      showToast('Liste silindi.', 'info');
+    }
+
+    function openPlaylistModal(existing = null) {
+      const modal = document.getElementById('modal-playlist');
+      document.getElementById('modal-playlist-title').textContent = existing ? 'Playlist / Video Düzenle' : 'Yeni Playlist / Video Ekle';
+      document.getElementById('input-pl-id').value = existing ? existing.id : '';
+      document.getElementById('input-pl-title').value = existing ? existing.title : '';
+      document.getElementById('input-pl-url').value = existing ? existing.url : '';
+      document.getElementById('select-pl-category').value = existing ? existing.category : 'Özel Listelerim';
+      document.getElementById('input-pl-channel').value = existing ? (existing.channel || '') : '';
+      modal.classList.remove('hidden');
+    }
+
+    function closePlaylistModal() {
+      document.getElementById('modal-playlist').classList.add('hidden');
+    }
+
+    /* =========================================================
+       5. MODÜL 3: ZAMANLAYICI (İLK KRONOMETRE + POMODORO GEÇİŞİ)
+       ========================================================= */
+    let timerMode = 'stopwatch'; // İlk açılışta Kronometre aktif!
+    let cdTotalSeconds = 25 * 60;
+    let cdRemainingSeconds = 25 * 60;
+    let cdModeName = 'Pomodoro';
+    let cdInterval = null;
+
+    let swSeconds = 0;
+    let swInterval = null;
+
+    function playGentleChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const notes = [523.25, 659.25, 783.99];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.18);
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.18);
+          gain.gain.exponentialRampToValueAtTime(0.15, ctx.currentTime + i * 0.18 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.18 + 0.55);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.18);
+          osc.stop(ctx.currentTime + i * 0.18 + 0.6);
+        });
+      } catch (_) {}
+    }
+
+    function formatMMSS(sec) {
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      if (h > 0) return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function formatHHMMSS(sec) {
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      document.getElementById('countdown-display').textContent = formatMMSS(cdRemainingSeconds);
+      document.getElementById('countdown-mode-name').textContent = cdModeName;
+      document.getElementById('stopwatch-display').textContent = formatHHMMSS(swSeconds);
+
+      const todayKey = getTodayDateKey();
+      const totalTodaySec = state.dailyStudySecondsByDate[todayKey] || 0;
+      const totalMins = Math.floor(totalTodaySec / 60);
+      const hrs = Math.floor(totalMins / 60);
+      const mins = totalMins % 60;
+
+      document.getElementById('daily-total-display').textContent = `${hrs} sa ${mins} dk`;
+      document.getElementById('header-daily-study').textContent = hrs > 0 ? `Bugün: ${hrs}s ${mins}dk` : `Bugün: ${mins} dk`;
+
+      const headerReadout = document.getElementById('header-timer-readout');
+      const headerLabel = document.getElementById('header-timer-label');
+      const headerDot = document.getElementById('header-timer-dot');
+      const quickIcon = document.getElementById('header-quick-play-icon');
+
+      if (timerMode === 'stopwatch') {
+        headerLabel.textContent = 'Kronometre';
+        headerReadout.textContent = formatHHMMSS(swSeconds);
+        headerReadout.className = 'font-mono font-semibold text-emerald-300';
+        headerDot.className = `w-2 h-2 rounded-full ${swInterval ? 'bg-emerald-400 animate-pulse' : 'bg-slate-500'}`;
+        quickIcon.setAttribute('data-lucide', swInterval ? 'pause' : 'play');
+      } else {
+        headerLabel.textContent = cdModeName;
+        headerReadout.textContent = formatMMSS(cdRemainingSeconds);
+        headerReadout.className = 'font-mono font-semibold text-sky-300';
+        headerDot.className = `w-2 h-2 rounded-full ${cdInterval ? 'bg-sky-400 animate-pulse' : 'bg-slate-500'}`;
+        quickIcon.setAttribute('data-lucide', cdInterval ? 'pause' : 'play');
+      }
+      lucide.createIcons();
+    }
+
+    function startCountdown() {
+      if (cdInterval) return;
+      if (cdRemainingSeconds <= 0) cdRemainingSeconds = cdTotalSeconds;
+      document.getElementById('btn-cd-start').classList.add('hidden');
+      document.getElementById('btn-cd-pause').classList.remove('hidden');
+      cdInterval = setInterval(() => {
+        if (cdRemainingSeconds > 0) {
+          cdRemainingSeconds--;
+          updateTimerUI();
+        } else {
+          pauseCountdown();
+          playGentleChime();
+          document.getElementById('countdown-display').classList.add('timer-finished-pulse');
+          setTimeout(() => document.getElementById('countdown-display').classList.remove('timer-finished-pulse'), 5500);
+          showToast(`${cdModeName} süresi tamamlandı!`, 'success');
+        }
+      }, 1000);
+      updateTimerUI();
+    }
+
+    function pauseCountdown() {
+      clearInterval(cdInterval);
+      cdInterval = null;
+      document.getElementById('btn-cd-start').classList.remove('hidden');
+      document.getElementById('btn-cd-pause').classList.add('hidden');
+      updateTimerUI();
+    }
+
+    function resetCountdown() {
+      pauseCountdown();
+      cdRemainingSeconds = cdTotalSeconds;
+      updateTimerUI();
+    }
+
+    function setCountdownPreset(minutes, name) {
+      pauseCountdown();
+      cdTotalSeconds = minutes * 60;
+      cdRemainingSeconds = cdTotalSeconds;
+      cdModeName = name;
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        const active = parseInt(btn.dataset.presetMin, 10) === minutes && btn.dataset.presetName === name;
+        btn.classList.toggle('border-sky-500/60', active);
+        btn.classList.toggle('text-sky-300', active);
+      });
+      updateTimerUI();
+    }
+
+    function startStopwatch() {
+      if (swInterval) return;
+      document.getElementById('btn-sw-start').classList.add('hidden');
+      document.getElementById('btn-sw-pause').classList.remove('hidden');
+      swInterval = setInterval(() => {
+        swSeconds++;
+        const todayKey = getTodayDateKey();
+        state.dailyStudySecondsByDate[todayKey] = (state.dailyStudySecondsByDate[todayKey] || 0) + 1;
+        if (swSeconds % 10 === 0) saveState();
+        updateTimerUI();
+      }, 1000);
+      updateTimerUI();
+    }
+
+    function pauseStopwatch() {
+      clearInterval(swInterval);
+      swInterval = null;
+      saveState();
+      document.getElementById('btn-sw-start').classList.remove('hidden');
+      document.getElementById('btn-sw-pause').classList.add('hidden');
+      updateTimerUI();
+    }
+
+    /* =========================================================
+       6. MODÜL 4: GÜNLÜK ÇALIŞMA TAKİBİ (TO-DO & YAPTIKLARIM)
+       ========================================================= */
+    function getTodayDoneList() {
+      const key = getTodayDateKey();
+      if (!Array.isArray(state.doneByDate[key])) {
+        state.doneByDate[key] = [];
+      }
+      return state.doneByDate[key];
+    }
+
+    function updateDailyProgressBar() {
+      const todoCount = state.todos.length;
+      const doneCount = getTodayDoneList().length;
+      const total = todoCount + doneCount;
+      const pct = total === 0 ? 0 : Math.round((doneCount / total) * 100);
+      document.getElementById('daily-progress-text').textContent = `${doneCount} / ${total} (%${pct})`;
+      document.getElementById('daily-progress-bar').style.width = `${pct}%`;
+    }
+
+    function renderTodos() {
+      const container = document.getElementById('todo-list-container');
+      const doneList = getTodayDoneList();
+      document.getElementById('badge-todo-count').textContent = state.todos.length;
+      document.getElementById('badge-done-count').textContent = doneList.length;
+      updateDailyProgressBar();
+
+      container.innerHTML = '';
+      if (state.todos.length === 0) {
+        container.innerHTML = `<div class="text-center py-8 text-xs text-slate-500">Yapılacak hedef kalmadı. Harika gidiyorsun!</div>`;
+        return;
+      }
+
+      const priorityBadge = {
+        high: '<span class="px-1.5 py-0.5 rounded-md text-[10px] bg-rose-500/15 text-rose-300 border border-rose-500/25">Yüksek</span>',
+        medium: '<span class="px-1.5 py-0.5 rounded-md text-[10px] bg-amber-500/15 text-amber-300 border border-amber-500/25">Orta</span>',
+        low: '<span class="px-1.5 py-0.5 rounded-md text-[10px] bg-slate-700/60 text-slate-300">Düşük</span>'
+      };
+
+      state.todos.forEach(item => {
+        const badgeStyle = SUBJECT_BADGE_STYLES[item.subject] || SUBJECT_BADGE_STYLES['Genel'];
+        const row = document.createElement('div');
+        row.className = 'p-2.5 rounded-xl bg-panel/70 border border-slate-800/80 hover:border-slate-700 flex items-start gap-2.5 group transition';
+        row.innerHTML = `
+          <button type="button" data-action="complete" class="mt-0.5 w-4 h-4 rounded-md border border-slate-600 hover:border-emerald-400 hover:bg-emerald-500/10 flex items-center justify-center shrink-0 transition" title="Tamamlandı olarak işaretle"></button>
+          <div class="flex-1 min-w-0">
+            <p class="text-xs sm:text-sm text-slate-100 leading-snug break-words">${escapeHtml(item.text)}</p>
+            <div class="flex items-center gap-1.5 mt-1">
+              <span class="px-1.5 py-0.5 rounded-md text-[10px] border ${badgeStyle}">${escapeHtml(item.subject)}</span>
+              ${priorityBadge[item.priority] || ''}
+            </div>
+          </div>
+          <button type="button" data-action="delete" class="p-1 rounded-lg text-slate-500 hover:text-rose-400 opacity-75 sm:opacity-0 sm:group-hover:opacity-100 transition" title="Sil">
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+          </button>
+        `;
+
+        row.querySelector('[data-action="complete"]').addEventListener('click', () => completeTodo(item.id));
+        row.querySelector('[data-action="delete"]').addEventListener('click', () => {
+          state.todos = state.todos.filter(t => t.id !== item.id);
+          saveState();
+          renderTodos();
+        });
+        container.appendChild(row);
+      });
+      lucide.createIcons();
+    }
+
+    function completeTodo(id) {
+      const idx = state.todos.findIndex(t => t.id === id);
+      if (idx === -1) return;
+      const item = state.todos[idx];
+      state.todos.splice(idx, 1);
+
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      getTodayDoneList().unshift({ id: `dn-${Date.now()}`, text: item.text, subject: item.subject, time: timeStr });
+
+      saveState();
+      renderTodos();
+      renderDoneList();
+      showToast('Hedef "Yaptıklarım" listesine taşındı!', 'success');
+    }
+
+    function renderDoneList() {
+      const container = document.getElementById('done-list-container');
+      const doneList = getTodayDoneList();
+      document.getElementById('badge-done-count').textContent = doneList.length;
+      updateDailyProgressBar();
+
+      container.innerHTML = '';
+      if (doneList.length === 0) {
+        container.innerHTML = `<div class="text-center py-8 text-xs text-slate-500">Bugün henüz tamamlanan görev yok.<br/>Bir görevi tamamla veya yukarıdan ekle.</div>`;
+        return;
+      }
+
+      doneList.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'p-2.5 rounded-xl bg-emerald-950/20 border border-emerald-500/20 flex items-start gap-2.5 group';
+        row.innerHTML = `
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 mt-0.5 shrink-0"></i>
+          <div class="flex-1 min-w-0">
+            <p class="text-xs sm:text-sm text-slate-300 line-through decoration-slate-500/70 leading-snug break-words">${escapeHtml(item.text)}</p>
+            <div class="flex items-center gap-2 mt-1">
+              <span class="px-1.5 py-0.5 rounded-md text-[10px] bg-slate-800 text-emerald-300">${escapeHtml(item.subject)}</span>
+              <span class="text-[10px] font-mono text-slate-400">${escapeHtml(item.time)}</span>
+            </div>
+          </div>
+          <button type="button" data-action="delete-done" class="p-1 rounded-lg text-slate-500 hover:text-rose-400 opacity-75 sm:opacity-0 sm:group-hover:opacity-100 transition" title="Sil">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+          </button>
+        `;
+        row.querySelector('[data-action="delete-done"]').addEventListener('click', () => {
+          const key = getTodayDateKey();
+          state.doneByDate[key] = getTodayDoneList().filter(d => d.id !== item.id);
+          saveState();
+          renderDoneList();
+        });
+        container.appendChild(row);
+      });
+      lucide.createIcons();
+    }
+
+    function buildDailySummaryText() {
+      const todayKey = getTodayDateKey();
+      const doneList = getTodayDoneList();
+      const totalSec = state.dailyStudySecondsByDate[todayKey] || 0;
+      const totalMin = Math.floor(totalSec / 60);
+      const hrs = Math.floor(totalMin / 60);
+      const mins = totalMin % 60;
+
+      let lines = [
+        `YKSpace GÜNLÜK ÇALIŞMA ÖZETİ (${todayKey})`,
+        `Hedef: ${state.userGoal || '-'}`,
+        `========================================`,
+        `Toplam Net Çalışma Süresi: ${hrs} saat ${mins} dakika`,
+        `Tamamlanan Görev Sayısı: ${doneList.length}`,
+        ``,
+        `Bugün Yaptıklarım:`
+      ];
+
+      if (doneList.length === 0) {
+        lines.push(`- Henüz tamamlanan görev eklenmedi.`);
+      } else {
+        doneList.forEach((item, i) => {
+          lines.push(`${i + 1}. [${item.time}] (${item.subject}) ${item.text}`);
+        });
+      }
+      return lines.join('\n');
+    }
+
+    /* =========================================================
+       7. MODÜL 5: VİDEOYA ÖZEL NOT & GENEL DERS NOT DEFTERİ
+       ========================================================= */
+    function getActiveVideoNoteKey() {
+      const pl = state.playlists.find(p => p.id === state.activePlaylistId) || state.playlists[0];
+      if (!pl) return 'default_ep_1';
+      const ep = pl.type === 'playlist' ? (state.episodeIndex || 1) : 1;
+      return `${pl.id}_ep_${ep}`;
+    }
+
+    function loadActiveNote() {
+      const mode = state.activeNoteMode || 'video';
+      const isVideoMode = mode === 'video';
+
+      document.getElementById('video-note-header').classList.toggle('hidden', !isVideoMode);
+      document.getElementById('subject-note-header').classList.toggle('hidden', isVideoMode);
+
+      document.getElementById('note-mode-video').className = isVideoMode
+        ? 'px-2 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 text-white transition flex items-center justify-center gap-1'
+        : 'px-2 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 transition flex items-center justify-center gap-1';
+      document.getElementById('note-mode-subject').className = !isVideoMode
+        ? 'px-2 py-1.5 rounded-lg text-xs font-medium bg-sky-600 text-white transition flex items-center justify-center gap-1'
+        : 'px-2 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 transition flex items-center justify-center gap-1';
+
+      const ta = document.getElementById('textarea-notes');
+      const status = document.getElementById('note-save-status');
+
+      if (isVideoMode) {
+        const pl = state.playlists.find(p => p.id === state.activePlaylistId);
+        const ep = pl?.type === 'playlist' ? `Bölüm ${state.episodeIndex || 1}` : 'Tekil Video';
+        document.getElementById('video-note-context').textContent = pl ? `${pl.title} • ${ep}` : ep;
+
+        const key = getActiveVideoNoteKey();
+        const saved = state.videoNotes[key];
+        ta.value = saved?.text || '';
+        ta.placeholder = 'Bu videoya özel notlarını buraya yaz... Başka videoya geçip geri döndüğünde notun seni bekler.';
+        status.textContent = saved?.updatedAt ? `Son kayıt: ${saved.updatedAt}` : 'Bu video için henüz not yok';
+      } else {
+        const subj = state.activeNoteSubject || 'Fizik';
+        document.getElementById('select-note-subject').value = subj;
+        ta.value = state.notesBySubject[subj] || '';
+        ta.placeholder = `${subj} dersi genel notlarını buraya al...`;
+        status.textContent = 'Otomatik kaydedildi';
+      }
+    }
+
+    function saveCurrentVideoNote(showFeedback = false) {
+      const key = getActiveVideoNoteKey();
+      const text = document.getElementById('textarea-notes').value;
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      state.videoNotes[key] = { text, updatedAt: timeStr };
+      saveState();
+      document.getElementById('note-save-status').textContent = `Kaydedildi (${timeStr})`;
+      renderPlaylists();
+      if (showFeedback) {
+        showToast('Video notu kaydedildi!', 'success');
+      }
+    }
+
+    function insertTimestampToNote() {
+      const ta = document.getElementById('textarea-notes');
+      const pl = state.playlists.find(p => p.id === state.activePlaylistId);
+      const now = new Date();
+      const clock = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      const contextLabel = pl
+        ? `${pl.title}${pl.type === 'playlist' ? ` - Bölüm ${state.episodeIndex}` : ''}`
+        : 'Ders';
+      const stamp = `\n[${clock} | ${contextLabel}] `;
+
+      const start = ta.selectionStart ?? ta.value.length;
+      const end = ta.selectionEnd ?? ta.value.length;
+      ta.value = ta.value.slice(0, start) + stamp + ta.value.slice(end);
+      ta.focus();
+      ta.selectionStart = ta.selectionEnd = start + stamp.length;
+
+      state.notesBySubject[state.activeNoteSubject] = ta.value;
+      saveState();
+      document.getElementById('note-save-status').textContent = 'Zaman damgası eklendi';
+    }
+
+    /* =========================================================
+       8. OLAY DİNLEYİCİLERİ & BAŞLATMA
+       ========================================================= */
+    function switchRightTab(tabName) {
+      const views = {
+        todo: document.getElementById('right-view-todo'),
+        done: document.getElementById('right-view-done'),
+        notes: document.getElementById('right-view-notes')
+      };
+      const tabs = {
+        todo: document.getElementById('right-tab-todo'),
+        done: document.getElementById('right-tab-done'),
+        notes: document.getElementById('right-tab-notes')
+      };
+
+      Object.keys(views).forEach(k => {
+        const active = k === tabName;
+        views[k].classList.toggle('hidden', !active);
+        tabs[k].className = active
+          ? 'right-tab-btn px-2 py-2 rounded-xl text-xs font-medium bg-sky-600 text-white flex items-center justify-center gap-1.5 transition'
+          : 'right-tab-btn px-2 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 flex items-center justify-center gap-1.5 transition';
+      });
+    }
+
+    function toggleCinemaMode(forceOff = false) {
+      const isCinema = document.body.classList.contains('focus-cinema-mode');
+      const next = forceOff ? false : !isCinema;
+      document.body.classList.toggle('focus-cinema-mode', next);
+      document.getElementById('cinema-mode-text').textContent = next ? 'Odaktan Çık' : 'Sinema';
+      document.getElementById('btn-exit-cinema-inline').classList.toggle('hidden', !next);
+    }
+
+    function openGoalModal() {
+      document.getElementById('input-goal-text').value = state.userGoal === 'Hedefini Belirle (Örn: İlk 5.000)' ? '' : (state.userGoal || '');
+      document.getElementById('modal-goal').classList.remove('hidden');
+      document.getElementById('input-goal-text').focus();
+    }
+
+    function closeGoalModal() {
+      document.getElementById('modal-goal').classList.add('hidden');
+    }
+
+    function bindEvents() {
+      document.getElementById('btn-mobile-playlists').addEventListener('click', () => toggleMobileSidebar(false));
+      document.getElementById('btn-close-mobile-sidebar').addEventListener('click', () => toggleMobileSidebar(true));
+      document.getElementById('mobile-sidebar-backdrop').addEventListener('click', () => toggleMobileSidebar(true));
+
+      document.getElementById('playlist-search').addEventListener('input', renderPlaylists);
+
+      document.getElementById('btn-reset-defaults').addEventListener('click', () => {
+        const customs = state.playlists.filter(p => !p.isDefault);
+        state.playlists = [...JSON.parse(JSON.stringify(DEFAULT_PLAYLISTS)), ...customs];
+        state.activeCategory = 'Tümü';
+        saveState();
+        renderCategories();
+        renderPlaylists();
+        showToast('Hazır YKS listeleri yenilendi.', 'success');
+      });
+
+      // Hedefim modalı
+      document.getElementById('btn-edit-goal').addEventListener('click', openGoalModal);
+      document.getElementById('btn-edit-goal-mobile').addEventListener('click', openGoalModal);
+      document.getElementById('btn-close-goal-modal').addEventListener('click', closeGoalModal);
+      document.getElementById('btn-cancel-goal-modal').addEventListener('click', closeGoalModal);
+      document.getElementById('form-goal').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = document.getElementById('input-goal-text').value.trim();
+        if (!val) return;
+        state.userGoal = val;
+        saveState();
+        renderGoal();
+        closeGoalModal();
+        showToast('YKS hedefin güncellendi!', 'success');
+      });
+
+      // Tema modalı
+      document.getElementById('btn-open-theme-modal').addEventListener('click', () => {
+        document.getElementById('modal-theme').classList.remove('hidden');
+      });
+      document.getElementById('btn-close-theme-modal').addEventListener('click', () => {
+        document.getElementById('modal-theme').classList.add('hidden');
+      });
+      document.querySelectorAll('.theme-choice-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          applyTheme(btn.dataset.themeChoice);
+          saveState();
+        });
+      });
+      document.getElementById('btn-toggle-motivation-vis').addEventListener('click', () => {
+        state.showMotivation = state.showMotivation === false;
+        saveState();
+        renderMotivationVisibility();
+      });
+
+      // Motivasyon sözü değiştir
+      document.getElementById('btn-next-quote').addEventListener('click', showNextQuote);
+      setInterval(() => {
+        if (state.showMotivation !== false) showNextQuote();
+      }, 45000);
+
+      // Oynatıcı Modu (No-Cookie -> Standart -> Alternatif)
+      document.getElementById('btn-toggle-embed-domain').addEventListener('click', () => {
+        const order = ['nocookie', 'standard', 'listtype'];
+        const cur = order.indexOf(state.embedDomain || 'nocookie');
+        state.embedDomain = order[(cur + 1) % order.length];
+        saveState();
+        loadActivePlayer();
+        const names = { nocookie: 'YouTube No-Cookie', standard: 'Standart YouTube', listtype: 'Alternatif Liste (listType)' };
+        showToast(`Oynatıcı modu: ${names[state.embedDomain]}`, 'info');
+      });
+
+      // Sinema modu & Esc
+      document.getElementById('btn-cinema-mode').addEventListener('click', () => toggleCinemaMode(false));
+      document.getElementById('btn-exit-cinema-inline').addEventListener('click', () => toggleCinemaMode(true));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (document.body.classList.contains('focus-cinema-mode')) toggleCinemaMode(true);
+          closePlaylistModal();
+          closeGoalModal();
+          document.getElementById('modal-theme').classList.add('hidden');
+        }
+      });
+
+      // Bölüm kontrolleri
+      document.getElementById('btn-prev-video').addEventListener('click', () => {
+        if (state.episodeIndex > 1) {
+          state.episodeIndex--;
+          saveState();
+          loadActivePlayer();
+        } else {
+          showToast('Zaten 1. bölümdesin.', 'info');
+        }
+      });
+      document.getElementById('btn-next-video').addEventListener('click', () => {
+        state.episodeIndex = (state.episodeIndex || 1) + 1;
+        saveState();
+        loadActivePlayer();
+      });
+      document.getElementById('btn-go-episode').addEventListener('click', () => {
+        const val = parseInt(document.getElementById('input-episode-index').value, 10);
+        state.episodeIndex = isNaN(val) || val < 1 ? 1 : val;
+        saveState();
+        loadActivePlayer();
+      });
+
+      // Playlist modalı
+      document.getElementById('btn-open-add-modal').addEventListener('click', () => openPlaylistModal(null));
+      document.getElementById('btn-close-playlist-modal').addEventListener('click', closePlaylistModal);
+      document.getElementById('btn-cancel-playlist-modal').addEventListener('click', closePlaylistModal);
+
+      document.getElementById('form-playlist').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = document.getElementById('input-pl-id').value;
+        const title = document.getElementById('input-pl-title').value.trim();
+        const url = document.getElementById('input-pl-url').value.trim();
+        const category = document.getElementById('select-pl-category').value;
+        const channel = document.getElementById('input-pl-channel').value.trim() || 'Özel Kaynak';
+
+        const parsed = parseYouTubeUrl(url);
+        if (!parsed) {
+          showToast('Geçerli bir YouTube playlist veya video linki girin.', 'error');
+          return;
+        }
+
+        if (id) {
+          const idx = state.playlists.findIndex(p => p.id === id);
+          if (idx !== -1) {
+            state.playlists[idx] = { ...state.playlists[idx], title, url, category, channel, type: parsed.type, ytId: parsed.ytId };
+          }
+          showToast('Liste güncellendi!', 'success');
+        } else {
+          const newPl = {
+            id: `pl-custom-${Date.now()}`,
+            title,
+            channel,
+            category,
+            type: parsed.type,
+            ytId: parsed.ytId,
+            url,
+            isDefault: false
+          };
+          state.playlists.unshift(newPl);
+          state.activePlaylistId = newPl.id;
+          state.episodeIndex = 1;
+          showToast('Yeni liste eklendi ve açıldı!', 'success');
+        }
+
+        saveState();
+        closePlaylistModal();
+        renderPlaylists();
+        loadActivePlayer();
+      });
+
+      // Üst bar hızlı başlat/durdur & çekmece açma
+      document.getElementById('btn-header-quick-play').addEventListener('click', () => {
+        if (timerMode === 'stopwatch') {
+          swInterval ? pauseStopwatch() : startStopwatch();
+        } else {
+          cdInterval ? pauseCountdown() : startCountdown();
+        }
+      });
+
+      document.getElementById('btn-toggle-timer-panel').addEventListener('click', () => {
+        const drawer = document.getElementById('timer-drawer');
+        const chev = document.getElementById('timer-chevron');
+        drawer.classList.toggle('hidden');
+        chev.classList.toggle('rotate-180', !drawer.classList.contains('hidden'));
+      });
+
+      document.getElementById('tab-stopwatch').addEventListener('click', () => {
+        timerMode = 'stopwatch';
+        document.getElementById('view-stopwatch').classList.remove('hidden');
+        document.getElementById('view-countdown').classList.add('hidden');
+        document.getElementById('tab-stopwatch').className = 'px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-600 text-white transition';
+        document.getElementById('tab-countdown').className = 'px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 transition';
+        updateTimerUI();
+      });
+
+      document.getElementById('tab-countdown').addEventListener('click', () => {
+        timerMode = 'countdown';
+        document.getElementById('view-countdown').classList.remove('hidden');
+        document.getElementById('view-stopwatch').classList.add('hidden');
+        document.getElementById('tab-countdown').className = 'px-3 py-1.5 rounded-lg text-xs font-medium bg-sky-600 text-white transition';
+        document.getElementById('tab-stopwatch').className = 'px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 transition';
+        updateTimerUI();
+      });
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setCountdownPreset(parseInt(btn.dataset.presetMin, 10), btn.dataset.presetName);
+        });
+      });
+
+      document.getElementById('btn-set-custom-minutes').addEventListener('click', () => {
+        const min = parseInt(document.getElementById('input-custom-minutes').value, 10);
+        if (isNaN(min) || min < 1 || min > 600) {
+          showToast('1 ile 600 dakika arasında bir değer girin.', 'warn');
+          return;
+        }
+        setCountdownPreset(min, `Özel (${min} dk)`);
+      });
+
+      document.getElementById('btn-cd-start').addEventListener('click', startCountdown);
+      document.getElementById('btn-cd-pause').addEventListener('click', pauseCountdown);
+      document.getElementById('btn-cd-reset').addEventListener('click', resetCountdown);
+
+      document.getElementById('btn-sw-start').addEventListener('click', startStopwatch);
+      document.getElementById('btn-sw-pause').addEventListener('click', pauseStopwatch);
+      document.getElementById('btn-sw-save-to-daily').addEventListener('click', () => {
+        pauseStopwatch();
+        swSeconds = 0;
+        saveState();
+        updateTimerUI();
+        showToast('Oturum süresi günlük toplama işlendi.', 'success');
+      });
+      document.getElementById('btn-sw-reset').addEventListener('click', () => {
+        pauseStopwatch();
+        swSeconds = 0;
+        updateTimerUI();
+      });
+
+      // Sağ panel sekmeleri
+      document.getElementById('right-tab-todo').addEventListener('click', () => switchRightTab('todo'));
+      document.getElementById('right-tab-done').addEventListener('click', () => switchRightTab('done'));
+      document.getElementById('right-tab-notes').addEventListener('click', () => switchRightTab('notes'));
+
+      document.getElementById('form-add-todo').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = document.getElementById('input-todo-text').value.trim();
+        if (!text) return;
+        const subject = document.getElementById('select-todo-subject').value;
+        const priority = document.getElementById('select-todo-priority').value;
+        state.todos.unshift({ id: `td-${Date.now()}`, text, subject, priority });
+        document.getElementById('input-todo-text').value = '';
+        saveState();
+        renderTodos();
+      });
+
+      document.getElementById('form-add-done-direct').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = document.getElementById('input-done-direct').value.trim();
+        if (!text) return;
+        const subject = document.getElementById('select-done-subject').value;
+        const now = new Date();
+        const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        getTodayDoneList().unshift({ id: `dn-${Date.now()}`, text, subject, time: timeStr });
+        document.getElementById('input-done-direct').value = '';
+        saveState();
+        renderDoneList();
+      });
+
+      document.getElementById('btn-copy-summary').addEventListener('click', () => {
+        copyTextSafely(buildDailySummaryText());
+      });
+      document.getElementById('btn-download-summary').addEventListener('click', () => {
+        downloadTextFile(`ykspace-ozet-${getTodayDateKey()}.txt`, buildDailySummaryText());
+        showToast('Özet dosyası indirildi.', 'success');
+      });
+
+      // Not Defteri modları (Video Özel vs Ders Notları)
+      document.getElementById('note-mode-video').addEventListener('click', () => {
+        state.activeNoteMode = 'video';
+        saveState();
+        loadActiveNote();
+      });
+      document.getElementById('note-mode-subject').addEventListener('click', () => {
+        state.activeNoteMode = 'subject';
+        saveState();
+        loadActiveNote();
+      });
+      document.getElementById('btn-save-video-note').addEventListener('click', () => saveCurrentVideoNote(true));
+
+      document.getElementById('select-note-subject').addEventListener('change', (e) => {
+        state.activeNoteSubject = e.target.value;
+        saveState();
+        loadActiveNote();
+      });
+
+      document.getElementById('textarea-notes').addEventListener('input', (e) => {
+        if ((state.activeNoteMode || 'video') === 'video') {
+          saveCurrentVideoNote(false);
+        } else {
+          state.notesBySubject[state.activeNoteSubject] = e.target.value;
+          saveState();
+          document.getElementById('note-save-status').textContent = 'Kaydedildi';
+        }
+      });
+
+      document.getElementById('btn-insert-timestamp').addEventListener('click', insertTimestampToNote);
+
+      document.getElementById('btn-download-note-txt').addEventListener('click', () => {
+        if ((state.activeNoteMode || 'video') === 'video') {
+          const pl = state.playlists.find(p => p.id === state.activePlaylistId);
+          const title = pl ? `${pl.title} (Bölüm ${state.episodeIndex || 1})` : 'Video Notu';
+          downloadTextFile(`ykspace-video-notu.txt`, `${title}\n${'='.repeat(title.length)}\n\n${document.getElementById('textarea-notes').value}`);
+        } else {
+          const subj = state.activeNoteSubject;
+          downloadTextFile(`ykspace-not-${subj.toLowerCase()}.txt`, state.notesBySubject[subj] || '');
+        }
+      });
+
+      document.getElementById('btn-download-note-md').addEventListener('click', () => {
+        if ((state.activeNoteMode || 'video') === 'video') {
+          const pl = state.playlists.find(p => p.id === state.activePlaylistId);
+          const title = pl ? `${pl.title} - Bölüm ${state.episodeIndex || 1}` : 'Video Notu';
+          downloadTextFile(`ykspace-video-notu.md`, `# ${title}\n\n${document.getElementById('textarea-notes').value}`);
+        } else {
+          const subj = state.activeNoteSubject;
+          downloadTextFile(`ykspace-not-${subj.toLowerCase()}.md`, `# YKSpace ${subj} Notları\n\n${state.notesBySubject[subj] || ''}`);
+        }
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      applyTheme(state.theme);
+      renderGoal();
+      renderMotivationVisibility();
+      showNextQuote();
+      bindEvents();
+      renderCategories();
+      renderPlaylists();
+      loadActivePlayer();
+      renderTodos();
+      renderDoneList();
+      loadActiveNote();
+      updateTimerUI();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
