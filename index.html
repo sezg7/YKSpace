@@ -15,7 +15,8 @@
   <!-- Inter & JetBrains Mono Tipografi -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23070c18'/%3E%3Ccircle cx='20' cy='20' r='8.5' fill='%2338bdf8'/%3E%3Cellipse cx='20' cy='20' rx='16' ry='5.2' transform='rotate(-24 20 20)' fill='none' stroke='%23a855f7' stroke-width='2'/%3E%3Ccircle cx='30' cy='10' r='2' fill='%23fde68a'/%3E%3C/svg%3E" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Orbitron:wght@600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto:ital,wght@0,400;0,500;0,700;1,400;1,700&family=Space+Grotesk:wght@600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
@@ -40,54 +41,41 @@
   <style>
     :root {
       color-scheme: dark;
-      /* Varsayılan Tema: Derin Uzay (Deep Space) */
-      --bg-abyss: #050811;
-      --bg-navy: #0b1120;
-      --bg-panel: #11192c;
-      --bg-elevated: #17223b;
-      --accent-glow-1: rgba(56, 189, 248, 0.08);
-      --accent-glow-2: rgba(129, 140, 248, 0.06);
+      --bg-abyss: #070c18;
+      --bg-navy: #0f172a;
+      --bg-panel: #16223b;
+      --bg-elevated: #1e2d4d;
+      --accent-glow-1: rgba(56, 189, 248, 0.12);
+      --accent-glow-2: rgba(129, 140, 248, 0.08);
       --accent-primary: #38bdf8;
+      --app-font: 'Inter', system-ui, sans-serif;
+      --app-weight: 400;
+      --app-style: normal;
+      --brand-font: 'Orbitron', 'Space Grotesk', sans-serif;
     }
 
-    body[data-theme="indigo"] {
-      --bg-abyss: #070714;
-      --bg-navy: #0f1024;
-      --bg-panel: #161833;
-      --bg-elevated: #1e2144;
-      --accent-glow-1: rgba(129, 140, 248, 0.09);
-      --accent-glow-2: rgba(192, 132, 252, 0.06);
-      --accent-primary: #818cf8;
-    }
-
-    body[data-theme="emerald"] {
-      --bg-abyss: #040d0c;
-      --bg-navy: #091716;
-      --bg-panel: #0f2220;
-      --bg-elevated: #152e2b;
-      --accent-glow-1: rgba(52, 211, 153, 0.08);
-      --accent-glow-2: rgba(56, 189, 248, 0.05);
-      --accent-primary: #34d399;
-    }
-
-    body[data-theme="slate"] {
-      --bg-abyss: #090a0f;
-      --bg-navy: #12141c;
-      --bg-panel: #191c27;
-      --bg-elevated: #222636;
-      --accent-glow-1: rgba(148, 163, 184, 0.07);
-      --accent-glow-2: rgba(56, 189, 248, 0.04);
-      --accent-primary: #94a3b8;
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
     }
 
     body {
       background-color: var(--bg-abyss);
       background-image:
-        radial-gradient(ellipse 75% 40% at 50% -10%, var(--accent-glow-1), transparent),
-        radial-gradient(ellipse 55% 35% at 88% 8%, var(--accent-glow-2), transparent);
+        radial-gradient(ellipse 80% 45% at 50% -10%, var(--accent-glow-1), transparent),
+        radial-gradient(ellipse 60% 35% at 88% 8%, var(--accent-glow-2), transparent);
       color: #e2e8f0;
-      font-family: 'Inter', system-ui, sans-serif;
+      font-family: var(--app-font);
+      font-weight: var(--app-weight);
+      font-style: var(--app-style);
       overflow-x: hidden;
+      transition: background-color 0.25s ease;
+    }
+    .font-mono { font-style: normal !important; }
+    .brand-wordmark {
+      font-family: var(--brand-font);
+      font-style: normal !important;
+      letter-spacing: 0.04em;
     }
 
     ::-webkit-scrollbar { width: 5px; height: 5px; }
@@ -135,6 +123,7 @@
       body.focus-cinema-mode #right-panel {
         grid-column: span 4 / span 4 !important;
         height: 100% !important;
+        min-height: 0 !important;
         max-height: 100% !important;
         position: static !important;
       }
@@ -158,35 +147,53 @@
        ÜST ÇUBUK: YKSpace LOGO, HEDEFİM, KRONOMETRE & KİŞİSELLEŞTİRME
        ========================================================= -->
   <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-navy/85 backdrop-blur-xl">
-    <div class="max-w-[1680px] mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
+    <div class="max-w-[1680px] mx-auto px-2 sm:px-5 h-14 flex items-center justify-between gap-1 sm:gap-2">
       <!-- Sol: Uzay Temalı YKSpace Logo & Hedefim -->
-      <div class="flex items-center gap-2.5 min-w-0">
-        <button id="btn-mobile-playlists" type="button" class="lg:hidden p-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition" title="Oynatma Listeleri">
-          <i data-lucide="library" class="w-5 h-5"></i>
+      <div class="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
+        <button id="btn-mobile-playlists" type="button" class="lg:hidden p-1.5 sm:p-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition shrink-0" title="Oynatma Listeleri">
+          <i data-lucide="library" class="w-4 h-4 sm:w-5 sm:h-5"></i>
         </button>
 
-        <!-- Özel Uzay Temalı SVG Logo -->
-        <div class="flex items-center gap-2.5 shrink-0">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500/20 via-indigo-500/20 to-violet-500/20 border border-sky-400/30 flex items-center justify-center shadow-sm">
-            <svg viewBox="0 0 36 36" class="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <circle cx="18" cy="18" r="7.5" fill="url(#planetGrad)" />
-              <ellipse cx="18" cy="18" rx="14.5" ry="4.8" transform="rotate(-22 18 18)" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" opacity="0.9" />
-              <circle cx="29" cy="11" r="1.4" fill="#e0f2fe" />
-              <circle cx="8" cy="25" r="1" fill="#a5b4fc" />
+        <!-- Özel Uzay Temalı SVG Sembol & Özgün Marka Tipografisi -->
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-sky-500/25 via-indigo-500/25 to-fuchsia-500/20 border border-sky-400/40 flex items-center justify-center shadow-md shadow-sky-950/50 relative overflow-hidden">
+            <svg viewBox="0 0 40 40" class="w-6 h-6 sm:w-7 sm:h-7" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="20" cy="20" r="16.5" stroke="url(#orbitRingGrad)" stroke-width="1" stroke-dasharray="2.5 3.5" opacity="0.65" />
+              <path d="M8.5 25.5C6.2 21.5 9.8 14.5 17 11.2C24.2 7.9 31.8 9.2 34 13.2" stroke="url(#backArcGrad)" stroke-width="1.6" stroke-linecap="round" opacity="0.55" />
+              <circle cx="20" cy="20" r="8.2" fill="url(#cosmosCoreGrad)" />
+              <path d="M14.5 16.5C16.2 13.8 19.8 12.8 22.8 13.8" stroke="#e0f2fe" stroke-width="1.2" stroke-linecap="round" opacity="0.7" />
+              <path d="M5.5 24.2C8.2 28.5 16.8 27.8 25.2 23.6C33.6 19.4 36.8 14.2 34.2 11.2" stroke="url(#frontRingGrad)" stroke-width="2" stroke-linecap="round" />
+              <path d="M30.5 7.5L31.4 9.7L33.6 10.6L31.4 11.5L30.5 13.7L29.6 11.5L27.4 10.6L29.6 9.7L30.5 7.5Z" fill="#fde68a" />
+              <circle cx="9" cy="11.5" r="1.1" fill="#7dd3fc" />
+              <circle cx="11.5" cy="30.5" r="1.2" fill="#c4b5fd" />
               <defs>
-                <linearGradient id="planetGrad" x1="11" y1="11" x2="25" y2="25" gradientUnits="userSpaceOnUse">
+                <radialGradient id="cosmosCoreGrad" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(17 16) rotate(48) scale(13)">
+                  <stop stop-color="#7dd3fc" />
+                  <stop offset="0.45" stop-color="#38bdf8" />
+                  <stop offset="0.8" stop-color="#6366f1" />
+                  <stop offset="1" stop-color="#4c1d95" />
+                </radialGradient>
+                <linearGradient id="frontRingGrad" x1="5" y1="25" x2="35" y2="12" gradientUnits="userSpaceOnUse">
                   <stop stop-color="#38bdf8" />
-                  <stop offset="1" stop-color="#6366f1" />
+                  <stop offset="0.55" stop-color="#a78bfa" />
+                  <stop offset="1" stop-color="#f472b6" />
+                </linearGradient>
+                <linearGradient id="backArcGrad" x1="8" y1="24" x2="34" y2="13" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#38bdf8" />
+                  <stop offset="1" stop-color="#818cf8" />
+                </linearGradient>
+                <linearGradient id="orbitRingGrad" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#38bdf8" />
+                  <stop offset="1" stop-color="#c084fc" />
                 </linearGradient>
               </defs>
             </svg>
           </div>
-          <div>
+          <div class="min-w-0">
             <div class="flex items-center gap-1.5">
-              <span class="text-sm sm:text-base font-bold tracking-tight text-slate-100">YKSpace</span>
-              <span class="hidden xl:inline-block px-1.5 py-0.5 rounded text-[10px] font-medium bg-sky-500/10 text-sky-300 border border-sky-500/20">Odak</span>
+              <span id="brand-title-text" class="brand-wordmark text-xs sm:text-base font-bold bg-gradient-to-r from-sky-200 via-indigo-200 to-violet-300 bg-clip-text text-transparent">YKSpace</span>
             </div>
-            <p class="hidden sm:block text-[10px] text-slate-400 leading-none">YKS Çalışma Üssü</p>
+            <p class="hidden sm:block text-[10px] text-sky-300/80 leading-none font-medium mt-0.5">Gürültüyü Kapat, Hedefe Kilitlen.</p>
           </div>
         </div>
 
@@ -199,18 +206,18 @@
       </div>
 
       <!-- Orta: Varsayılan Kronometre + Tek Tıkla Başlat/Durdur + Pomodoro Geçişi -->
-      <div class="flex items-center gap-1.5">
+      <div class="flex items-center gap-1 min-w-0">
         <div class="flex items-center rounded-xl bg-panel/90 border border-slate-700/70 p-0.5 shadow-sm">
-          <button id="btn-header-quick-play" type="button" class="px-2 py-1 rounded-lg hover:bg-elevated text-emerald-400 transition flex items-center" title="Kronometreyi / Sayacı Başlat veya Duraklat">
+          <button id="btn-header-quick-play" type="button" class="px-1.5 sm:px-2 py-1 rounded-lg hover:bg-elevated text-emerald-400 transition flex items-center" title="Kronometreyi / Sayacı Başlat veya Duraklat">
             <i data-lucide="play" id="header-quick-play-icon" class="w-3.5 h-3.5"></i>
           </button>
-          <button id="btn-toggle-timer-panel" type="button" class="flex items-center gap-2 px-2.5 py-1 rounded-lg hover:bg-elevated/60 transition text-xs sm:text-sm">
-            <span id="header-timer-dot" class="w-2 h-2 rounded-full bg-slate-500"></span>
+          <button id="btn-toggle-timer-panel" type="button" class="flex items-center gap-1 sm:gap-2 px-1.5 sm:px-2.5 py-1 rounded-lg hover:bg-elevated/60 transition text-[11px] sm:text-sm">
+            <span id="header-timer-dot" class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-slate-500 shrink-0"></span>
             <span id="header-timer-label" class="hidden sm:inline text-slate-400 font-medium text-xs">Kronometre</span>
-            <span id="header-timer-readout" class="font-mono font-semibold text-emerald-300">00:00:00</span>
+            <span id="header-timer-readout" class="font-mono font-semibold text-emerald-300 tabular-nums">00:00:00</span>
             <span class="text-slate-600 hidden lg:inline">|</span>
             <span id="header-daily-study" class="hidden lg:inline text-xs text-sky-300 font-medium" title="Bugünkü Net Çalışma">Bugün: 0 dk</span>
-            <i data-lucide="chevron-down" id="timer-chevron" class="w-3.5 h-3.5 text-slate-400 transition-transform"></i>
+            <i data-lucide="chevron-down" id="timer-chevron" class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-slate-400 transition-transform shrink-0"></i>
           </button>
         </div>
       </div>
@@ -375,17 +382,17 @@
     <section id="center-player-section" class="md:col-span-7 lg:col-span-5 flex flex-col gap-3">
       <div id="player-card" class="glass-card border border-slate-800/90 rounded-2xl overflow-hidden">
         <!-- Aktif Ders Başlık Çubuğu -->
-        <div class="px-4 py-3 border-b border-slate-800/80 flex items-center justify-between gap-3 bg-panel/50">
-          <div class="min-w-0">
-            <div class="flex items-center gap-2 mb-0.5">
-              <span id="player-category-badge" class="px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wide bg-sky-500/15 text-sky-300 border border-sky-500/25">Fizik</span>
-              <span id="player-type-badge" class="text-[11px] text-slate-400">Oynatma Listesi</span>
+        <div class="px-3 sm:px-4 py-2.5 sm:py-3 border-b border-slate-800/80 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-3 bg-panel/50">
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5 sm:gap-2 mb-0.5">
+              <span id="player-category-badge" class="px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wide bg-sky-500/15 text-sky-300 border border-sky-500/25 shrink-0">Fizik</span>
+              <span id="player-type-badge" class="text-[11px] text-slate-400 truncate">Oynatma Listesi</span>
             </div>
             <h2 id="player-title" class="text-sm sm:text-base font-semibold text-slate-100 truncate">Ders Seçiniz</h2>
           </div>
 
           <div class="flex items-center gap-1.5 shrink-0">
-            <button id="btn-toggle-embed-domain" type="button" class="px-2.5 py-1.5 rounded-lg bg-abyss/90 hover:bg-elevated border border-slate-700/80 text-[11px] font-medium text-slate-300 transition" title="No-Cookie, Standart ve Alternatif oynatıcı modları arasında geçiş yap">
+            <button id="btn-toggle-embed-domain" type="button" class="px-2 sm:px-2.5 py-1.5 rounded-lg bg-abyss/90 hover:bg-elevated border border-slate-700/80 text-[11px] font-medium text-slate-300 transition" title="No-Cookie, Standart ve Alternatif oynatıcı modları arasında geçiş yap">
               Mod: <span id="embed-domain-label" class="text-sky-300">No-Cookie</span>
             </button>
             <a id="btn-open-yt-external" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-abyss/90 hover:bg-elevated border border-slate-700/80 text-[11px] font-medium text-slate-300 hover:text-white flex items-center gap-1 transition" title="Videoyu yeni sekmede YouTube üzerinden aç">
@@ -471,11 +478,11 @@
       </div>
 
       <!-- 4A. YAPILACAKLAR (TO-DO) SEKMESİ -->
-      <div id="right-view-todo" class="p-3.5 flex flex-col gap-3 flex-1 overflow-hidden">
+      <div id="right-view-todo" class="p-3.5 flex flex-col gap-3 flex-1 min-h-0 overflow-hidden">
         <form id="form-add-todo" class="space-y-2">
           <input id="input-todo-text" type="text" required placeholder="Örn: Eyüp B. Türev 3 video, 40 paragraf..." class="w-full px-3 py-2 rounded-xl bg-abyss border border-slate-700/80 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-500 transition" />
-          <div class="flex items-center gap-2">
-            <select id="select-todo-subject" class="flex-1 px-2.5 py-1.5 rounded-xl bg-abyss border border-slate-700/80 text-xs text-slate-200 focus:outline-none focus:border-sky-500">
+          <div class="flex flex-wrap sm:flex-nowrap items-center gap-1.5 sm:gap-2">
+            <select id="select-todo-subject" class="flex-1 min-w-[110px] px-2.5 py-1.5 rounded-xl bg-abyss border border-slate-700/80 text-xs text-slate-200 focus:outline-none focus:border-sky-500">
               <option value="Matematik">Matematik</option>
               <option value="Geometri">Geometri</option>
               <option value="Fizik">Fizik</option>
@@ -497,9 +504,9 @@
       </div>
 
       <!-- 4B. BUGÜN YAPTIKLARIM (TAMAMLANANLAR) SEKMESİ -->
-      <div id="right-view-done" class="hidden p-3.5 flex flex-col gap-3 flex-1 overflow-hidden">
-        <form id="form-add-done-direct" class="flex items-center gap-2">
-          <input id="input-done-direct" type="text" required placeholder="Ekstra tamamladığın işi ekle..." class="flex-1 px-3 py-1.5 rounded-xl bg-abyss border border-slate-700/80 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+      <div id="right-view-done" class="hidden p-3.5 flex flex-col gap-3 flex-1 min-h-0 overflow-hidden">
+        <form id="form-add-done-direct" class="flex flex-wrap sm:flex-nowrap items-center gap-1.5 sm:gap-2">
+          <input id="input-done-direct" type="text" required placeholder="Ekstra tamamladığın işi ekle..." class="flex-1 min-w-[140px] px-3 py-1.5 rounded-xl bg-abyss border border-slate-700/80 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
           <select id="select-done-subject" class="px-2 py-1.5 rounded-xl bg-abyss border border-slate-700/80 text-xs text-slate-200 focus:outline-none focus:border-emerald-500">
             <option value="Genel">Genel</option>
             <option value="Matematik">Matematik</option>
@@ -527,7 +534,7 @@
       </div>
 
       <!-- 5. NOT DEFTERİ: VİDEO ÖZEL NOTU & DERS NOTLARI -->
-      <div id="right-view-notes" class="hidden p-3.5 flex flex-col gap-2.5 flex-1 overflow-hidden">
+      <div id="right-view-notes" class="hidden p-3.5 flex flex-col gap-2.5 flex-1 min-h-0 overflow-hidden">
         <!-- Alt Sekme: Bu Videoya Ait Not vs Genel Ders Notu -->
         <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-abyss border border-slate-800">
           <button id="note-mode-video" type="button" class="px-2 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 text-white transition flex items-center justify-center gap-1">
@@ -604,7 +611,7 @@
        MODAL 1: YENİ PLAYLIST / VİDEO EKLEME & DÜZENLEME
        ========================================================= -->
   <div id="modal-playlist" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="glass-card border border-slate-700/80 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden">
+    <div class="glass-card border border-slate-700/80 rounded-2xl w-full max-w-md max-h-[90vh] overflow-y-auto shadow-2xl">
       <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
         <h3 id="modal-playlist-title" class="text-base font-semibold text-slate-100">Yeni Playlist / Video Ekle</h3>
         <button id="btn-close-playlist-modal" type="button" class="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
@@ -618,8 +625,9 @@
           <input id="input-pl-title" type="text" required placeholder="Örn: AYT Matematik Türev Kampı" class="w-full px-3 py-2 rounded-xl bg-abyss border border-slate-700 text-sm text-slate-100 focus:outline-none focus:border-sky-500" />
         </div>
         <div>
-          <label for="input-pl-url" class="block text-xs font-medium text-slate-300 mb-1">YouTube Playlist veya Video Linki</label>
-          <input id="input-pl-url" type="text" required placeholder="https://www.youtube.com/playlist?list=... veya youtu.be/..." class="w-full px-3 py-2 rounded-xl bg-abyss border border-slate-700 text-sm text-slate-100 focus:outline-none focus:border-sky-500" />
+          <label for="input-pl-url" class="block text-xs font-medium text-slate-300 mb-1">YouTube Linki (Tek veya Birden Fazla Video / Playlist)</label>
+          <textarea id="input-pl-url" rows="3" required placeholder="Tek bir playlist/video linki yapıştırın&#10;VEYA her satıra bir tekil video linki yazarak kendi playlistinizi oluşturun" class="w-full px-3 py-2 rounded-xl bg-abyss border border-slate-700 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-sky-500 resize-y"></textarea>
+          <p class="text-[11px] text-slate-400 mt-1 leading-snug">Birden fazla tekil video linkini alt alta yapıştırırsanız otomatik özel playlist oluşturulur. Kendi YouTube listelerinizin görünmesi için YouTube'da gizliliği <strong>Herkese Açık</strong> veya <strong>Liste Dışı</strong> yapın.</p>
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
@@ -650,7 +658,7 @@
        MODAL 2: HEDEFİM DÜZENLEME
        ========================================================= -->
   <div id="modal-goal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="glass-card border border-slate-700/80 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden">
+    <div class="glass-card border border-slate-700/80 rounded-2xl w-full max-w-md max-h-[90vh] overflow-y-auto shadow-2xl">
       <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
         <h3 class="text-base font-semibold text-slate-100 flex items-center gap-2">
           <i data-lucide="flag" class="w-4 h-4 text-amber-400"></i>
@@ -678,7 +686,7 @@
        MODAL 3: KİŞİSELLEŞTİRME & TEMA SEÇİCİ
        ========================================================= -->
   <div id="modal-theme" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="glass-card border border-slate-700/80 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden">
+    <div class="glass-card border border-slate-700/80 rounded-2xl w-full max-w-md max-h-[90vh] overflow-y-auto shadow-2xl">
       <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
         <h3 class="text-base font-semibold text-slate-100 flex items-center gap-2">
           <i data-lucide="palette" class="w-4 h-4 text-sky-400"></i>
@@ -690,36 +698,63 @@
       </div>
       <div class="p-5 space-y-4">
         <div>
-          <p class="text-xs font-medium text-slate-300 mb-2.5">Göz Yormayan Karanlık Tema Paleti</p>
+          <p class="text-xs font-medium text-slate-300 mb-2">Göz Yormayan Atmosfer &amp; Renk Teması</p>
           <div class="grid grid-cols-2 gap-2.5">
-            <button type="button" data-theme-choice="space" class="theme-choice-btn p-3 rounded-xl border border-slate-700 bg-[#0b1120] text-left hover:border-sky-400 transition">
+            <button type="button" data-theme-choice="space" class="theme-choice-btn p-3 rounded-xl border border-slate-700 bg-[#0f172a] text-left hover:border-sky-400 transition">
               <div class="flex items-center gap-2 mb-1">
-                <span class="w-3 h-3 rounded-full bg-sky-400"></span>
+                <span class="w-3.5 h-3.5 rounded-full bg-sky-400"></span>
                 <span class="text-xs font-semibold text-slate-100">Derin Uzay</span>
               </div>
-              <p class="text-[11px] text-slate-400">Varsayılan koyu lacivert</p>
+              <p class="text-[11px] text-slate-400">Koyu lacivert + Inter</p>
             </button>
-            <button type="button" data-theme-choice="indigo" class="theme-choice-btn p-3 rounded-xl border border-slate-700 bg-[#0f1024] text-left hover:border-indigo-400 transition">
+            <button type="button" data-theme-choice="indigo" class="theme-choice-btn p-3 rounded-xl border border-slate-700 bg-[#1c1535] text-left hover:border-violet-400 transition">
               <div class="flex items-center gap-2 mb-1">
-                <span class="w-3 h-3 rounded-full bg-indigo-400"></span>
-                <span class="text-xs font-semibold text-slate-100">Gece İndigo</span>
+                <span class="w-3.5 h-3.5 rounded-full bg-violet-400"></span>
+                <span class="text-xs font-semibold text-slate-100">Gece Ametist</span>
               </div>
-              <p class="text-[11px] text-slate-400">Yumuşak mor-lacivert</p>
+              <p class="text-[11px] text-slate-400">Koyu mor + Roboto</p>
             </button>
-            <button type="button" data-theme-choice="emerald" class="theme-choice-btn p-3 rounded-xl border border-slate-700 bg-[#091716] text-left hover:border-emerald-400 transition">
+            <button type="button" data-theme-choice="emerald" class="theme-choice-btn p-3 rounded-xl border border-slate-700 bg-[#0d2420] text-left hover:border-emerald-400 transition">
               <div class="flex items-center gap-2 mb-1">
-                <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
-                <span class="text-xs font-semibold text-slate-100">Zümrüt Odak</span>
+                <span class="w-3.5 h-3.5 rounded-full bg-emerald-400"></span>
+                <span class="text-xs font-semibold text-slate-100">Zümrüt Orman</span>
               </div>
-              <p class="text-[11px] text-slate-400">Dinlendirici koyu yeşil</p>
+              <p class="text-[11px] text-slate-400">Koyu yeşil + Jakarta</p>
             </button>
-            <button type="button" data-theme-choice="slate" class="theme-choice-btn p-3 rounded-xl border border-slate-700 bg-[#12141c] text-left hover:border-slate-400 transition">
+            <button type="button" data-theme-choice="slate" class="theme-choice-btn p-3 rounded-xl border border-slate-700 bg-[#201d19] text-left hover:border-amber-400 transition">
               <div class="flex items-center gap-2 mb-1">
-                <span class="w-3 h-3 rounded-full bg-slate-400"></span>
-                <span class="text-xs font-semibold text-slate-100">Sıcak Kömür</span>
+                <span class="w-3.5 h-3.5 rounded-full bg-amber-400"></span>
+                <span class="text-xs font-semibold text-slate-100">Sıcak Espresso</span>
               </div>
-              <p class="text-[11px] text-slate-400">Nötr minimal gri</p>
+              <p class="text-[11px] text-slate-400">Koyu kahve + Lora</p>
             </button>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-800/80 space-y-2.5">
+          <p class="text-xs font-medium text-slate-300">Yazı Tipi &amp; Stil</p>
+          <div class="grid grid-cols-2 gap-2">
+            <select id="select-font-family" class="px-2.5 py-2 rounded-xl bg-abyss border border-slate-700 text-xs text-slate-200 focus:outline-none focus:border-sky-500">
+              <option value="inter">Inter (Modern)</option>
+              <option value="roboto">Roboto (Klasik)</option>
+              <option value="jakarta">Plus Jakarta (Yumuşak)</option>
+              <option value="lora">Lora (Kitap / Serif)</option>
+            </select>
+            <select id="select-font-style" class="px-2.5 py-2 rounded-xl bg-abyss border border-slate-700 text-xs text-slate-200 focus:outline-none focus:border-sky-500">
+              <option value="normal">Normal Stil</option>
+              <option value="bold">Kalın (Bold)</option>
+              <option value="italic">İtalik (Eğik)</option>
+              <option value="bold-italic">Kalın + İtalik</option>
+            </select>
+          </div>
+          <div>
+            <label for="select-brand-font" class="block text-[11px] text-slate-400 mb-1">YKSpace Logo Yazı Tipi (Özel Başlık)</label>
+            <select id="select-brand-font" class="w-full px-2.5 py-2 rounded-xl bg-abyss border border-slate-700 text-xs text-slate-200 focus:outline-none focus:border-sky-500">
+              <option value="orbitron">Orbitron (Fütüristik Uzay)</option>
+              <option value="space">Space Grotesk (Teknolojik)</option>
+              <option value="syne">Syne (Özgün Geometrik)</option>
+              <option value="cinzel">Cinzel (Klasik Prestij)</option>
+            </select>
           </div>
         </div>
 
@@ -779,11 +814,11 @@
     ];
 
     const DEFAULT_PLAYLISTS = [
-      { id: 'pl-1', title: 'YKS Biyoloji Kampı (Liste 1)', channel: 'Hazır YKS Listesi', category: 'Biyoloji', type: 'playlist', ytId: 'PLAdrMA6Aq8In_FSQRe6YwN3_PlYA86F1g', url: 'https://youtube.com/playlist?list=PLAdrMA6Aq8In_FSQRe6YwN3_PlYA86F1g', isDefault: true },
-      { id: 'pl-2', title: 'YKS Geometri Kampı (Liste 2)', channel: 'Hazır YKS Listesi', category: 'Geometri', type: 'playlist', ytId: 'PLyiXTl2rW_wrZGIFdO99RnVKVUjhrtPyK', url: 'https://www.youtube.com/playlist?list=PLyiXTl2rW_wrZGIFdO99RnVKVUjhrtPyK', isDefault: true },
-      { id: 'pl-3', title: 'YKS Fen / Biyoloji Seçkisi (Liste 3)', channel: 'Hazır YKS Listesi', category: 'Biyoloji', type: 'playlist', ytId: 'PLfEqAmKijw1I', url: 'https://youtube.com/playlist?list=PLfEqAmKijw1I&si=xcZOAhzYaOjleY00', isDefault: true },
-      { id: 'pl-4', title: 'YKS Matematik Kampı (Liste 4)', channel: 'Eyüp B. Matematik Geometri', category: 'Matematik', type: 'playlist', ytId: 'PLto0Y-Oz3y1of5PHEoL9WTJaGaoi4CyCW', url: 'https://www.youtube.com/playlist?list=PLto0Y-Oz3y1of5PHEoL9WTJaGaoi4CyCW', isDefault: true },
-      { id: 'pl-5', title: 'AYT Kimya Kampı (Liste 5)', channel: 'Kimya Adası', category: 'Kimya', type: 'playlist', ytId: 'PLSpJ0wMFysE7JTUzkKlyDM55XAwxIyQFi', url: 'https://www.youtube.com/playlist?list=PLSpJ0wMFysE7JTUzkKlyDM55XAwxIyQFi', isDefault: true },
+      { id: 'pl-1', title: 'YKS Biyoloji Kampı', channel: 'Biyoloji Kampı', category: 'Biyoloji', type: 'playlist', ytId: 'PLAdrMA6Aq8In_FSQRe6YwN3_PlYA86F1g', url: 'https://youtube.com/playlist?list=PLAdrMA6Aq8In_FSQRe6YwN3_PlYA86F1g', isDefault: true },
+      { id: 'pl-2', title: 'AYT Matematik 3D Kampı', channel: '3D Yayınları', category: 'Matematik', type: 'playlist', ytId: 'PLyiXTl2rW_wrZGIFdO99RnVKVUjhrtPyK', url: 'https://www.youtube.com/playlist?list=PLyiXTl2rW_wrZGIFdO99RnVKVUjhrtPyK', isDefault: true },
+      { id: 'pl-3', title: 'YKS Biyoloji Konu Tekrarı', channel: 'YKS Biyoloji Seçkisi', category: 'Biyoloji', type: 'playlist', ytId: 'PLfEqAmKijw1I', url: 'https://youtube.com/playlist?list=PLfEqAmKijw1I&si=xcZOAhzYaOjleY00', isDefault: true },
+      { id: 'pl-4', title: 'Geometri Kampı (Eyüp B.)', channel: 'Eyüp B. Matematik Geometri', category: 'Geometri', type: 'playlist', ytId: 'PLto0Y-Oz3y1of5PHEoL9WTJaGaoi4CyCW', url: 'https://www.youtube.com/playlist?list=PLto0Y-Oz3y1of5PHEoL9WTJaGaoi4CyCW', isDefault: true },
+      { id: 'pl-5', title: 'AYT Kimya Kampı', channel: 'Kimya Adası', category: 'Kimya', type: 'playlist', ytId: 'PLSpJ0wMFysE7JTUzkKlyDM55XAwxIyQFi', url: 'https://www.youtube.com/playlist?list=PLSpJ0wMFysE7JTUzkKlyDM55XAwxIyQFi', isDefault: true },
       { id: 'pl-6', title: 'Fizik Kampı 1 (Ertan Sinan Şahin)', channel: 'Ertan Sinan Şahin', category: 'Fizik', type: 'playlist', ytId: 'PLpMy_vk8esEx_2sJJN6q3Rb8FhHvmrbJf', url: 'https://youtube.com/playlist?list=PLpMy_vk8esEx_2sJJN6q3Rb8FhHvmrbJf&si=i8oZVEzYCO-YrJXF', isDefault: true },
       { id: 'pl-7', title: 'Fizik Kampı 2 (Ertan Sinan Şahin)', channel: 'Ertan Sinan Şahin', category: 'Fizik', type: 'playlist', ytId: 'PLpMy_vk8esEy2upiLP1tYeeDWNWtIXDet', url: 'https://youtube.com/playlist?list=PLpMy_vk8esEy2upiLP1tYeeDWNWtIXDet&si=dnWZsdlrA7b_6D44', isDefault: true },
       { id: 'pl-8', title: 'TYT Fizik Kampı 2027 (Ertan Sinan Şahin)', channel: 'Ertan Sinan Şahin', category: 'Fizik', type: 'playlist', ytId: 'PLpMy_vk8esExRq39It2TVDvIDP6eAXrYI', url: 'https://youtube.com/playlist?list=PLpMy_vk8esExRq39It2TVDvIDP6eAXrYI&si=SIlJ4lLOdFy16-EZ', isDefault: true },
@@ -804,6 +839,9 @@
         episodeIndex: 1,
         embedDomain: 'nocookie',
         theme: 'space',
+        fontFamily: 'inter',
+        fontStyle: 'normal',
+        brandFont: 'orbitron',
         showMotivation: true,
         userGoal: 'Hedefini Belirle (Örn: İlk 5.000)',
         todos: [
@@ -835,17 +873,27 @@
           };
           if (!Array.isArray(state.playlists) || state.playlists.length === 0) {
             state.playlists = JSON.parse(JSON.stringify(DEFAULT_PLAYLISTS));
-          } else if (!state.physicsUpdatedV3) {
-            // Eski erişilemeyen Fizik listelerini otomatik yenileriyle güncelle
-            const updatedIds = ['pl-6', 'pl-7', 'pl-8'];
-            state.playlists = state.playlists.map(p => {
-              if (updatedIds.includes(p.id)) {
-                return DEFAULT_PLAYLISTS.find(d => d.id === p.id) || p;
-              }
-              return p;
-            });
-            state.physicsUpdatedV3 = true;
-            saveState();
+          } else {
+            let changed = false;
+            if (!state.physicsUpdatedV3) {
+              const updatedIds = ['pl-6', 'pl-7', 'pl-8'];
+              state.playlists = state.playlists.map(p => updatedIds.includes(p.id) ? (DEFAULT_PLAYLISTS.find(d => d.id === p.id) || p) : p);
+              state.physicsUpdatedV3 = true;
+              changed = true;
+            }
+            if (!state.playlistsFixedV4) {
+              const fixedIds = ['pl-2', 'pl-4'];
+              state.playlists = state.playlists.map(p => fixedIds.includes(p.id) ? (DEFAULT_PLAYLISTS.find(d => d.id === p.id) || p) : p);
+              state.playlistsFixedV4 = true;
+              changed = true;
+            }
+            if (!state.playlistsNamedV5) {
+              const renamedIds = ['pl-1', 'pl-3', 'pl-5'];
+              state.playlists = state.playlists.map(p => renamedIds.includes(p.id) ? (DEFAULT_PLAYLISTS.find(d => d.id === p.id) || p) : p);
+              state.playlistsNamedV5 = true;
+              changed = true;
+            }
+            if (changed) saveState();
           }
         }
       } catch (e) {
@@ -880,6 +928,26 @@
         toast.classList.add('opacity-0');
         setTimeout(() => toast.remove(), 300);
       }, 2800);
+    }
+
+    function parseYouTubeInput(rawInput) {
+      const lines = rawInput.split(/[\n,]+/).map(l => l.trim()).filter(Boolean);
+      if (lines.length > 1) {
+        const videoIds = [];
+        for (const line of lines) {
+          const p = parseYouTubeUrl(line);
+          if (p && p.type === 'video' && p.ytId) {
+            videoIds.push(p.ytId);
+          }
+        }
+        if (videoIds.length > 1) {
+          return { type: 'custom_playlist', ytId: videoIds[0], videoIds };
+        }
+      }
+      if (lines.length >= 1) {
+        return parseYouTubeUrl(lines[0]);
+      }
+      return null;
     }
 
     function parseYouTubeUrl(rawUrl) {
@@ -974,9 +1042,62 @@
        ========================================================= */
     let currentQuoteIndex = Math.floor(Math.random() * MOTIVATION_QUOTES.length);
 
-    function applyTheme(themeName) {
-      state.theme = themeName || 'space';
+    const THEME_PALETTES = {
+      space:   { abyss: '#070c18', navy: '#0f172a', panel: '#16223b', elevated: '#1e2d4d', glow1: 'rgba(56, 189, 248, 0.13)', glow2: 'rgba(129, 140, 248, 0.08)', accent: '#38bdf8', defaultFont: 'inter' },
+      indigo:  { abyss: '#100b1e', navy: '#1a1230', panel: '#241a42', elevated: '#2f2254', glow1: 'rgba(167, 139, 250, 0.14)', glow2: 'rgba(232, 121, 249, 0.08)', accent: '#a78bfa', defaultFont: 'roboto' },
+      emerald: { abyss: '#061311', navy: '#0c211d', panel: '#12302a', elevated: '#183f37', glow1: 'rgba(52, 211, 153, 0.13)', glow2: 'rgba(56, 189, 248, 0.07)', accent: '#34d399', defaultFont: 'jakarta' },
+      slate:   { abyss: '#13110e', navy: '#1d1a16', panel: '#28231e', elevated: '#342d26', glow1: 'rgba(251, 191, 36, 0.10)', glow2: 'rgba(245, 158, 11, 0.06)', accent: '#fbbf24', defaultFont: 'lora' }
+    };
+
+    const FONT_FAMILIES = {
+      inter: "'Inter', system-ui, sans-serif",
+      roboto: "'Roboto', system-ui, sans-serif",
+      jakarta: "'Plus Jakarta Sans', system-ui, sans-serif",
+      lora: "'Lora', Georgia, serif"
+    };
+
+    const BRAND_FONTS = {
+      orbitron: "'Orbitron', 'Space Grotesk', sans-serif",
+      space: "'Space Grotesk', system-ui, sans-serif",
+      syne: "'Syne', system-ui, sans-serif",
+      cinzel: "'Cinzel', Georgia, serif"
+    };
+
+    function applyTypography() {
+      const ff = state.fontFamily || 'inter';
+      const fs = state.fontStyle || 'normal';
+      const bf = state.brandFont || 'orbitron';
+      const root = document.documentElement;
+      root.style.setProperty('--app-font', FONT_FAMILIES[ff] || FONT_FAMILIES.inter);
+      root.style.setProperty('--app-weight', fs.includes('bold') ? '600' : '400');
+      root.style.setProperty('--app-style', fs.includes('italic') ? 'italic' : 'normal');
+      root.style.setProperty('--brand-font', BRAND_FONTS[bf] || BRAND_FONTS.orbitron);
+      const selF = document.getElementById('select-font-family');
+      const selS = document.getElementById('select-font-style');
+      const selB = document.getElementById('select-brand-font');
+      if (selF) selF.value = ff;
+      if (selS) selS.value = fs;
+      if (selB) selB.value = bf;
+    }
+
+    function applyTheme(themeName, syncFont = false) {
+      state.theme = THEME_PALETTES[themeName] ? themeName : 'space';
+      const p = THEME_PALETTES[state.theme];
+      const root = document.documentElement;
+      root.style.setProperty('--bg-abyss', p.abyss);
+      root.style.setProperty('--bg-navy', p.navy);
+      root.style.setProperty('--bg-panel', p.panel);
+      root.style.setProperty('--bg-elevated', p.elevated);
+      root.style.setProperty('--accent-glow-1', p.glow1);
+      root.style.setProperty('--accent-glow-2', p.glow2);
+      root.style.setProperty('--accent-primary', p.accent);
       document.body.setAttribute('data-theme', state.theme);
+
+      if (syncFont) {
+        state.fontFamily = p.defaultFont;
+      }
+      applyTypography();
+
       document.querySelectorAll('.theme-choice-btn').forEach(btn => {
         const active = btn.dataset.themeChoice === state.theme;
         btn.classList.toggle('ring-2', active);
@@ -1066,7 +1187,7 @@
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-1.5 mb-1">
                 <span class="px-1.5 py-0.5 rounded-md text-[10px] font-semibold border ${badgeStyle}">${escapeHtml(pl.category)}</span>
-                <span class="text-[10px] text-slate-500">${pl.type === 'playlist' ? 'Liste' : 'Video'}</span>
+                <span class="text-[10px] text-slate-500">${pl.type === 'custom_playlist' ? `Özel Liste (${(pl.videoIds || []).length})` : (pl.type === 'playlist' ? 'Liste' : 'Video')}</span>
                 ${hasNote ? '<span class="px-1.5 py-0.5 rounded text-[10px] bg-indigo-500/20 text-indigo-300" title="Kayıtlı video notu var">Notlu</span>' : ''}
               </div>
               <h3 class="text-xs sm:text-sm font-medium text-slate-100 leading-snug line-clamp-2">${escapeHtml(pl.title)}</h3>
@@ -1131,9 +1252,13 @@
       catBadge.className = `px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wide border ${SUBJECT_BADGE_STYLES[pl.category] || SUBJECT_BADGE_STYLES['Genel']}`;
 
       document.getElementById('player-title').textContent = pl.title;
-      document.getElementById('player-type-badge').textContent = pl.type === 'playlist' ? 'Oynatma Listesi' : 'Tekil Video';
+      const isList = pl.type === 'playlist' || pl.type === 'custom_playlist';
+      document.getElementById('player-type-badge').textContent = pl.type === 'custom_playlist' ? `Özel Video Listesi (${(pl.videoIds || []).length})` : (pl.type === 'playlist' ? 'Oynatma Listesi' : 'Tekil Video');
       document.getElementById('player-channel-label').textContent = pl.channel || '';
-      document.getElementById('btn-open-yt-external').href = pl.url || `https://www.youtube.com/${pl.type === 'playlist' ? 'playlist?list=' : 'watch?v='}${encodeURIComponent(pl.ytId)}`;
+      const extUrl = pl.type === 'custom_playlist'
+        ? `https://www.youtube.com/watch_videos?video_ids=${(pl.videoIds || [pl.ytId]).join(',')}`
+        : (pl.url || `https://www.youtube.com/${pl.type === 'playlist' ? 'playlist?list=' : 'watch?v='}${encodeURIComponent(pl.ytId)}`);
+      document.getElementById('btn-open-yt-external').href = extUrl;
 
       const mode = state.embedDomain || 'nocookie';
       const modeLabels = { nocookie: 'No-Cookie', standard: 'Standart', listtype: 'Alternatif' };
@@ -1144,7 +1269,7 @@
       const epInput = document.getElementById('input-episode-index');
       const idx = Math.max(1, parseInt(state.episodeIndex || 1, 10));
 
-      if (pl.type === 'playlist') {
+      if (isList) {
         controlsBar.classList.remove('hidden');
         epInput.value = idx;
       } else {
@@ -1159,13 +1284,19 @@
         }
         wrapper.innerHTML = '<div id="yt-player-mount" class="w-full h-full"></div>';
 
+        const pVars = { rel: 0, modestbranding: 1 };
+        if (pl.type === 'playlist') {
+          pVars.listType = 'playlist';
+          pVars.list = pl.ytId;
+        } else if (pl.type === 'custom_playlist' && Array.isArray(pl.videoIds) && pl.videoIds.length > 0) {
+          pVars.playlist = pl.videoIds.slice(1).join(',');
+        }
+
         const playerConfig = {
           width: '100%',
           height: '100%',
           host: baseHost,
-          playerVars: pl.type === 'playlist'
-            ? { listType: 'playlist', list: pl.ytId, rel: 0, modestbranding: 1 }
-            : { rel: 0, modestbranding: 1 },
+          playerVars: pVars,
           events: {
             onReady: (e) => {
               const iframeEl = e.target.getIframe();
@@ -1173,12 +1304,12 @@
                 iframeEl.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
                 iframeEl.className = 'w-full h-full border-0';
               }
-              if (pl.type === 'playlist' && idx > 1) {
+              if (isList && idx > 1) {
                 try { e.target.playVideoAt(idx - 1); } catch (_) {}
               }
             },
             onStateChange: (e) => {
-              if (pl.type === 'playlist' && typeof e.target.getPlaylistIndex === 'function') {
+              if (isList && typeof e.target.getPlaylistIndex === 'function') {
                 const curIdx = e.target.getPlaylistIndex();
                 if (typeof curIdx === 'number' && curIdx >= 0 && curIdx + 1 !== state.episodeIndex) {
                   state.episodeIndex = curIdx + 1;
@@ -1191,17 +1322,19 @@
           }
         };
         if (pl.type !== 'playlist') {
-          playerConfig.videoId = pl.ytId;
+          playerConfig.videoId = pl.type === 'custom_playlist' ? (pl.videoIds?.[0] || pl.ytId) : pl.ytId;
         }
         window.ytPlayer = new YT.Player('yt-player-mount', playerConfig);
       } else {
-        // YT IFrame API henüz yüklenmediyse doğrudan iframe fallback
         window.pendingYTLoad = true;
-        const src = pl.type === 'playlist'
-          ? (mode === 'listtype'
-              ? `${baseHost}/embed?listType=playlist&list=${encodeURIComponent(pl.ytId)}&rel=0&modestbranding=1`
-              : `${baseHost}/embed/videoseries?list=${encodeURIComponent(pl.ytId)}&rel=0&modestbranding=1`)
-          : `${baseHost}/embed/${encodeURIComponent(pl.ytId)}?rel=0&modestbranding=1`;
+        let src = `${baseHost}/embed/${encodeURIComponent(pl.ytId)}?rel=0&modestbranding=1`;
+        if (pl.type === 'playlist') {
+          src = mode === 'listtype'
+            ? `${baseHost}/embed?listType=playlist&list=${encodeURIComponent(pl.ytId)}&rel=0&modestbranding=1`
+            : `${baseHost}/embed/videoseries?list=${encodeURIComponent(pl.ytId)}&rel=0&modestbranding=1`;
+        } else if (pl.type === 'custom_playlist' && Array.isArray(pl.videoIds)) {
+          src = `${baseHost}/embed/${encodeURIComponent(pl.videoIds[0])}?playlist=${pl.videoIds.slice(1).join(',')}&rel=0&modestbranding=1`;
+        }
         wrapper.innerHTML = `<iframe id="yt-focus-iframe" class="w-full h-full border-0" src="${src}" title="YKSpace Odak Video Oynatıcı" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
       }
       loadActiveNote();
@@ -1555,10 +1688,14 @@
     /* =========================================================
        7. MODÜL 5: VİDEOYA ÖZEL NOT & GENEL DERS NOT DEFTERİ
        ========================================================= */
+    function isMultiEpisodeList(pl) {
+      return Boolean(pl && (pl.type === 'playlist' || pl.type === 'custom_playlist'));
+    }
+
     function getActiveVideoNoteKey() {
       const pl = state.playlists.find(p => p.id === state.activePlaylistId) || state.playlists[0];
       if (!pl) return 'default_ep_1';
-      const ep = pl.type === 'playlist' ? (state.episodeIndex || 1) : 1;
+      const ep = isMultiEpisodeList(pl) ? (state.episodeIndex || 1) : 1;
       return `${pl.id}_ep_${ep}`;
     }
 
@@ -1581,7 +1718,7 @@
 
       if (isVideoMode) {
         const pl = state.playlists.find(p => p.id === state.activePlaylistId);
-        const ep = pl?.type === 'playlist' ? `Bölüm ${state.episodeIndex || 1}` : 'Tekil Video';
+        const ep = isMultiEpisodeList(pl) ? `Bölüm ${state.episodeIndex || 1}` : 'Tekil Video';
         document.getElementById('video-note-context').textContent = pl ? `${pl.title} • ${ep}` : ep;
 
         const key = getActiveVideoNoteKey();
@@ -1618,7 +1755,7 @@
       const now = new Date();
       const clock = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
       const contextLabel = pl
-        ? `${pl.title}${pl.type === 'playlist' ? ` - Bölüm ${state.episodeIndex}` : ''}`
+        ? `${pl.title}${isMultiEpisodeList(pl) ? ` - Bölüm ${state.episodeIndex}` : ''}`
         : 'Ders';
       const stamp = `\n[${clock} | ${contextLabel}] `;
 
@@ -1721,9 +1858,25 @@
       });
       document.querySelectorAll('.theme-choice-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          applyTheme(btn.dataset.themeChoice);
+          applyTheme(btn.dataset.themeChoice, true);
           saveState();
+          showToast('Tema ve yazı tipi güncellendi!', 'success');
         });
+      });
+      document.getElementById('select-font-family').addEventListener('change', (e) => {
+        state.fontFamily = e.target.value;
+        applyTypography();
+        saveState();
+      });
+      document.getElementById('select-font-style').addEventListener('change', (e) => {
+        state.fontStyle = e.target.value;
+        applyTypography();
+        saveState();
+      });
+      document.getElementById('select-brand-font').addEventListener('change', (e) => {
+        state.brandFont = e.target.value;
+        applyTypography();
+        saveState();
       });
       document.getElementById('btn-toggle-motivation-vis').addEventListener('click', () => {
         state.showMotivation = state.showMotivation === false;
@@ -1775,6 +1928,12 @@
         }
       });
       document.getElementById('btn-next-video').addEventListener('click', () => {
+        const pl = state.playlists.find(p => p.id === state.activePlaylistId);
+        const maxEp = pl?.type === 'custom_playlist' && Array.isArray(pl.videoIds) ? pl.videoIds.length : 500;
+        if ((state.episodeIndex || 1) >= maxEp) {
+          showToast('Listenin son videosundasın.', 'info');
+          return;
+        }
         state.episodeIndex = (state.episodeIndex || 1) + 1;
         document.getElementById('input-episode-index').value = state.episodeIndex;
         saveState();
@@ -1784,8 +1943,10 @@
         loadActiveNote();
       });
       document.getElementById('btn-go-episode').addEventListener('click', () => {
+        const pl = state.playlists.find(p => p.id === state.activePlaylistId);
+        const maxEp = pl?.type === 'custom_playlist' && Array.isArray(pl.videoIds) ? pl.videoIds.length : 500;
         const val = parseInt(document.getElementById('input-episode-index').value, 10);
-        const targetEp = isNaN(val) || val < 1 ? 1 : val;
+        const targetEp = Math.min(maxEp, isNaN(val) || val < 1 ? 1 : val);
         state.episodeIndex = targetEp;
         document.getElementById('input-episode-index').value = targetEp;
         saveState();
@@ -1808,7 +1969,7 @@
         const category = document.getElementById('select-pl-category').value;
         const channel = document.getElementById('input-pl-channel').value.trim() || 'Özel Kaynak';
 
-        const parsed = parseYouTubeUrl(url);
+        const parsed = parseYouTubeInput(url);
         if (!parsed) {
           showToast('Geçerli bir YouTube playlist veya video linki girin.', 'error');
           return;
@@ -1817,7 +1978,12 @@
         if (id) {
           const idx = state.playlists.findIndex(p => p.id === id);
           if (idx !== -1) {
-            state.playlists[idx] = { ...state.playlists[idx], title, url, category, channel, type: parsed.type, ytId: parsed.ytId };
+            state.playlists[idx] = {
+              ...state.playlists[idx],
+              title, url, category, channel,
+              type: parsed.type, ytId: parsed.ytId,
+              videoIds: parsed.videoIds || undefined
+            };
           }
           showToast('Liste güncellendi!', 'success');
         } else {
@@ -1828,17 +1994,20 @@
             category,
             type: parsed.type,
             ytId: parsed.ytId,
+            videoIds: parsed.videoIds || undefined,
             url,
             isDefault: false
           };
           state.playlists.unshift(newPl);
           state.activePlaylistId = newPl.id;
+          state.activeCategory = category;
           state.episodeIndex = 1;
-          showToast('Yeni liste eklendi ve açıldı!', 'success');
+          showToast(parsed.type === 'custom_playlist' ? `${parsed.videoIds.length} videodan özel liste oluşturuldu!` : 'Yeni liste eklendi ve açıldı!', 'success');
         }
 
         saveState();
         closePlaylistModal();
+        renderCategories();
         renderPlaylists();
         loadActivePlayer();
       });
