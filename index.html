@@ -95,18 +95,49 @@
     ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.2); border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.38); }
 
-    /* Sinema / Tam Odak Modu */
+    /* Sinema / Tam Odak Modu: Tam ekrana sığan Video + İleri/Geri + Yanda Not Defteri */
     body.focus-cinema-mode #left-sidebar,
-    body.focus-cinema-mode #right-panel,
     body.focus-cinema-mode #motivation-strip,
-    body.focus-cinema-mode #site-footer {
+    body.focus-cinema-mode #site-footer,
+    body.focus-cinema-mode #player-hint-bar {
       display: none !important;
     }
     body.focus-cinema-mode #main-grid {
-      grid-template-columns: 1fr !important;
-      max-width: 1180px;
-      margin-left: auto;
-      margin-right: auto;
+      max-width: 100% !important;
+      width: 100% !important;
+      padding: 0.65rem 0.75rem !important;
+    }
+    @media (min-width: 768px) {
+      body.focus-cinema-mode #main-grid {
+        height: calc(100vh - 3.5rem);
+        overflow: hidden;
+        grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+        align-items: stretch !important;
+      }
+      body.focus-cinema-mode #center-player-section {
+        grid-column: span 8 / span 8 !important;
+        height: 100%;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      body.focus-cinema-mode #player-card {
+        flex: 1 1 0%;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      body.focus-cinema-mode #yt-player-wrapper {
+        flex: 1 1 0%;
+        min-height: 0;
+        aspect-ratio: auto !important;
+      }
+      body.focus-cinema-mode #right-panel {
+        grid-column: span 4 / span 4 !important;
+        height: 100% !important;
+        max-height: 100% !important;
+        position: static !important;
+      }
     }
 
     .glass-card {
@@ -189,9 +220,9 @@
         <button id="btn-open-theme-modal" type="button" class="p-1.5 sm:p-2 rounded-xl border border-slate-700/80 bg-panel/90 hover:bg-elevated text-slate-300 hover:text-sky-300 transition" title="Görünüm &amp; Tema Kişiselleştir">
           <i data-lucide="palette" class="w-4 h-4"></i>
         </button>
-        <button id="btn-cinema-mode" type="button" class="hidden sm:flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border border-slate-700/80 bg-panel/90 hover:bg-elevated text-slate-200 text-xs sm:text-sm font-medium transition" title="Sinema / Tam Odak Modu (Esc ile çık)">
+        <button id="btn-cinema-mode" type="button" class="flex items-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-xl border border-slate-700/80 bg-panel/90 hover:bg-elevated text-slate-200 text-xs sm:text-sm font-medium transition" title="Odak Modu: Tam Ekran Video + Notlar (Esc ile çık)">
           <i data-lucide="maximize-2" class="w-4 h-4 text-indigo-400"></i>
-          <span class="hidden md:inline" id="cinema-mode-text">Sinema</span>
+          <span class="hidden md:inline" id="cinema-mode-text">Odak Modu</span>
         </button>
         <button id="btn-open-add-modal" type="button" class="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 text-white text-xs sm:text-sm font-medium transition shadow-md shadow-sky-950/40">
           <i data-lucide="plus" class="w-4 h-4"></i>
@@ -342,7 +373,7 @@
          MODÜL 2: MERKEZ - DİKKAT DAĞITMAYAN FOCUS PLAYER
          ========================================================= -->
     <section id="center-player-section" class="md:col-span-7 lg:col-span-5 flex flex-col gap-3">
-      <div class="glass-card border border-slate-800/90 rounded-2xl overflow-hidden">
+      <div id="player-card" class="glass-card border border-slate-800/90 rounded-2xl overflow-hidden">
         <!-- Aktif Ders Başlık Çubuğu -->
         <div class="px-4 py-3 border-b border-slate-800/80 flex items-center justify-between gap-3 bg-panel/50">
           <div class="min-w-0">
@@ -397,7 +428,7 @@
       </div>
 
       <!-- Video Altı Hızlı Bilgi -->
-      <div class="glass-card border border-slate-800/70 rounded-2xl px-4 py-2.5 flex items-center justify-between gap-3 text-xs text-slate-400">
+      <div id="player-hint-bar" class="glass-card border border-slate-800/70 rounded-2xl px-4 py-2.5 flex items-center justify-between gap-3 text-xs text-slate-400">
         <div class="flex items-center gap-2 min-w-0">
           <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
           <span class="truncate">Dikkat dağıtıcılar gizlendi. Sorun olursa <strong class="text-slate-200">Mod</strong> veya <strong class="text-slate-200">YouTube</strong> butonunu kullan.</span>
@@ -409,7 +440,7 @@
     <!-- =========================================================
          MODÜL 4 & 5: SAĞ PANEL - TO-DO, YAPTIKLARIM & VİDEO/DERS NOTU
          ========================================================= -->
-    <aside id="right-panel" class="md:col-span-5 lg:col-span-4 glass-card border border-slate-800/80 rounded-2xl flex flex-col min-h-[420px] md:max-h-[calc(100vh-7.5rem)] md:sticky md:top-[4.5rem]">
+    <aside id="right-panel" class="md:col-span-5 lg:col-span-4 glass-card border border-slate-800/80 rounded-2xl flex flex-col min-h-[420px] max-h-[75vh] md:max-h-[calc(100vh-7.5rem)] md:sticky md:top-[4.5rem]">
       <!-- Günlük İlerleme Çubuğu -->
       <div class="px-3.5 pt-3 pb-2 border-b border-slate-800/60">
         <div class="flex items-center justify-between text-[11px] mb-1.5">
@@ -422,20 +453,20 @@
       </div>
 
       <!-- Sağ Panel Sekmeleri -->
-      <div class="p-2 border-b border-slate-800/80 grid grid-cols-3 gap-1 bg-panel/40">
-        <button id="right-tab-todo" type="button" class="right-tab-btn px-2 py-2 rounded-xl text-xs font-medium bg-sky-600 text-white flex items-center justify-center gap-1.5 transition">
-          <i data-lucide="list-todo" class="w-3.5 h-3.5"></i>
-          <span>Yapılacaklar</span>
-          <span id="badge-todo-count" class="px-1.5 py-0.2 rounded-full bg-black/25 text-[10px]">0</span>
+      <div class="p-1.5 sm:p-2 border-b border-slate-800/80 grid grid-cols-3 gap-1 bg-panel/40">
+        <button id="right-tab-todo" type="button" class="right-tab-btn px-1.5 sm:px-2 py-2 rounded-xl text-[11px] sm:text-xs font-medium bg-sky-600 text-white flex items-center justify-center gap-1 transition truncate">
+          <i data-lucide="list-todo" class="w-3.5 h-3.5 shrink-0"></i>
+          <span class="truncate">Yapılacaklar</span>
+          <span id="badge-todo-count" class="px-1.5 py-0.2 rounded-full bg-black/25 text-[10px] shrink-0">0</span>
         </button>
-        <button id="right-tab-done" type="button" class="right-tab-btn px-2 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 flex items-center justify-center gap-1.5 transition">
-          <i data-lucide="check-square" class="w-3.5 h-3.5"></i>
-          <span>Yaptıklarım</span>
-          <span id="badge-done-count" class="px-1.5 py-0.2 rounded-full bg-slate-800 text-[10px]">0</span>
+        <button id="right-tab-done" type="button" class="right-tab-btn px-1.5 sm:px-2 py-2 rounded-xl text-[11px] sm:text-xs font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 flex items-center justify-center gap-1 transition truncate">
+          <i data-lucide="check-square" class="w-3.5 h-3.5 shrink-0"></i>
+          <span class="truncate">Yaptıklarım</span>
+          <span id="badge-done-count" class="px-1.5 py-0.2 rounded-full bg-slate-800 text-[10px] shrink-0">0</span>
         </button>
-        <button id="right-tab-notes" type="button" class="right-tab-btn px-2 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 flex items-center justify-center gap-1.5 transition">
-          <i data-lucide="notebook-pen" class="w-3.5 h-3.5"></i>
-          <span>Notlar</span>
+        <button id="right-tab-notes" type="button" class="right-tab-btn px-1.5 sm:px-2 py-2 rounded-xl text-[11px] sm:text-xs font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 flex items-center justify-center gap-1 transition truncate">
+          <i data-lucide="notebook-pen" class="w-3.5 h-3.5 shrink-0"></i>
+          <span class="truncate">Notlar</span>
         </button>
       </div>
 
@@ -753,9 +784,9 @@
       { id: 'pl-3', title: 'YKS Fen / Biyoloji Seçkisi (Liste 3)', channel: 'Hazır YKS Listesi', category: 'Biyoloji', type: 'playlist', ytId: 'PLfEqAmKijw1I', url: 'https://youtube.com/playlist?list=PLfEqAmKijw1I&si=xcZOAhzYaOjleY00', isDefault: true },
       { id: 'pl-4', title: 'YKS Matematik Kampı (Liste 4)', channel: 'Eyüp B. Matematik Geometri', category: 'Matematik', type: 'playlist', ytId: 'PLto0Y-Oz3y1of5PHEoL9WTJaGaoi4CyCW', url: 'https://www.youtube.com/playlist?list=PLto0Y-Oz3y1of5PHEoL9WTJaGaoi4CyCW', isDefault: true },
       { id: 'pl-5', title: 'AYT Kimya Kampı (Liste 5)', channel: 'Kimya Adası', category: 'Kimya', type: 'playlist', ytId: 'PLSpJ0wMFysE7JTUzkKlyDM55XAwxIyQFi', url: 'https://www.youtube.com/playlist?list=PLSpJ0wMFysE7JTUzkKlyDM55XAwxIyQFi', isDefault: true },
-      { id: 'pl-6', title: 'AYT Fizik 2. Kitap Kampı 2027', channel: 'Altuğ Güneş FİZİK', category: 'Fizik', type: 'playlist', ytId: 'PLjMK0Mww73CfxObplCo_1Urjv7ouZV_oq', url: 'https://www.youtube.com/playlist?list=PLjMK0Mww73CfxObplCo_1Urjv7ouZV_oq', isDefault: true },
-      { id: 'pl-7', title: 'AYT Fizik 1. Kitap Kampı 2027', channel: 'Altuğ Güneş FİZİK', category: 'Fizik', type: 'playlist', ytId: 'PLjMK0Mww73CfgK0QbkoraX2iJEMNamOP5', url: 'https://www.youtube.com/playlist?list=PLjMK0Mww73CfgK0QbkoraX2iJEMNamOP5', isDefault: true },
-      { id: 'pl-8', title: '45 Günde TYT Fizik 2027 Kampı', channel: 'Altuğ Güneş FİZİK', category: 'Fizik', type: 'playlist', ytId: 'PLjMK0Mww73Cc4v8HI329cVSd7U4cMAEVZ', url: 'https://www.youtube.com/playlist?list=PLjMK0Mww73Cc4v8HI329cVSd7U4cMAEVZ', isDefault: true },
+      { id: 'pl-6', title: 'Fizik Kampı 1 (Ertan Sinan Şahin)', channel: 'Ertan Sinan Şahin', category: 'Fizik', type: 'playlist', ytId: 'PLpMy_vk8esEx_2sJJN6q3Rb8FhHvmrbJf', url: 'https://youtube.com/playlist?list=PLpMy_vk8esEx_2sJJN6q3Rb8FhHvmrbJf&si=i8oZVEzYCO-YrJXF', isDefault: true },
+      { id: 'pl-7', title: 'Fizik Kampı 2 (Ertan Sinan Şahin)', channel: 'Ertan Sinan Şahin', category: 'Fizik', type: 'playlist', ytId: 'PLpMy_vk8esEy2upiLP1tYeeDWNWtIXDet', url: 'https://youtube.com/playlist?list=PLpMy_vk8esEy2upiLP1tYeeDWNWtIXDet&si=dnWZsdlrA7b_6D44', isDefault: true },
+      { id: 'pl-8', title: 'TYT Fizik Kampı 2027 (Ertan Sinan Şahin)', channel: 'Ertan Sinan Şahin', category: 'Fizik', type: 'playlist', ytId: 'PLpMy_vk8esExRq39It2TVDvIDP6eAXrYI', url: 'https://youtube.com/playlist?list=PLpMy_vk8esExRq39It2TVDvIDP6eAXrYI&si=SIlJ4lLOdFy16-EZ', isDefault: true },
       { id: 'pl-9', title: '2027 TYT Kimya Kampı', channel: 'Kimya Adası', category: 'Kimya', type: 'playlist', ytId: 'PLSpJ0wMFysE4SGW-ksLiQHLqoEiTBjDvA', url: 'https://www.youtube.com/playlist?list=PLSpJ0wMFysE4SGW-ksLiQHLqoEiTBjDvA', isDefault: true },
       { id: 'pl-10', title: 'AYT Gelişiyorum (Matematik)', channel: 'Eyüp B. Matematik Geometri', category: 'Matematik', type: 'playlist', ytId: 'PLto0Y-Oz3y1p6V4gjNABFLHzGP8TxmQTq', url: 'https://www.youtube.com/playlist?list=PLto0Y-Oz3y1p6V4gjNABFLHzGP8TxmQTq', isDefault: true }
     ];
@@ -804,6 +835,17 @@
           };
           if (!Array.isArray(state.playlists) || state.playlists.length === 0) {
             state.playlists = JSON.parse(JSON.stringify(DEFAULT_PLAYLISTS));
+          } else if (!state.physicsUpdatedV3) {
+            // Eski erişilemeyen Fizik listelerini otomatik yenileriyle güncelle
+            const updatedIds = ['pl-6', 'pl-7', 'pl-8'];
+            state.playlists = state.playlists.map(p => {
+              if (updatedIds.includes(p.id)) {
+                return DEFAULT_PLAYLISTS.find(d => d.id === p.id) || p;
+              }
+              return p;
+            });
+            state.physicsUpdatedV3 = true;
+            saveState();
           }
         }
       } catch (e) {
@@ -845,20 +887,33 @@
       try {
         const u = new URL(urlStr.startsWith('http') ? urlStr : `https://${urlStr}`);
         const listId = u.searchParams.get('list');
-        if (listId) return { type: 'playlist', ytId: listId };
         const vId = u.searchParams.get('v');
-        if (vId) return { type: 'video', ytId: vId };
+        // Doğrudan /playlist linkiyse oynatma listesi olarak al
+        if (u.pathname.includes('/playlist') && listId) {
+          return { type: 'playlist', ytId: listId };
+        }
+        // Tekil video linkleri (watch?v=, youtu.be, /live/, /shorts/, /embed/)
+        if (vId) {
+          return { type: 'video', ytId: vId };
+        }
         if (u.hostname.includes('youtu.be')) {
-          const pathId = u.pathname.replace('/', '').split('/')[0];
+          const pathId = u.pathname.replace(/^\/+/, '').split('/')[0];
           if (pathId) return { type: 'video', ytId: pathId };
+        }
+        if (u.pathname.includes('/live/')) {
+          const seg = u.pathname.split('/live/')[1]?.split('/')[0];
+          if (seg) return { type: 'video', ytId: seg };
+        }
+        if (u.pathname.includes('/shorts/')) {
+          const seg = u.pathname.split('/shorts/')[1]?.split('/')[0];
+          if (seg) return { type: 'video', ytId: seg };
         }
         if (u.pathname.includes('/embed/')) {
           const seg = u.pathname.split('/embed/')[1]?.split('/')[0];
           if (seg && seg !== 'videoseries') return { type: 'video', ytId: seg };
         }
-        if (u.pathname.includes('/shorts/')) {
-          const seg = u.pathname.split('/shorts/')[1]?.split('/')[0];
-          if (seg) return { type: 'video', ytId: seg };
+        if (listId) {
+          return { type: 'playlist', ytId: listId };
         }
       } catch (_) {
         if (/^PL[a-zA-Z0-9_-]{8,}$/.test(urlStr)) return { type: 'playlist', ytId: urlStr };
@@ -1597,8 +1652,8 @@
         const active = k === tabName;
         views[k].classList.toggle('hidden', !active);
         tabs[k].className = active
-          ? 'right-tab-btn px-2 py-2 rounded-xl text-xs font-medium bg-sky-600 text-white flex items-center justify-center gap-1.5 transition'
-          : 'right-tab-btn px-2 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 flex items-center justify-center gap-1.5 transition';
+          ? 'right-tab-btn px-1.5 sm:px-2 py-2 rounded-xl text-[11px] sm:text-xs font-medium bg-sky-600 text-white flex items-center justify-center gap-1 transition truncate'
+          : 'right-tab-btn px-1.5 sm:px-2 py-2 rounded-xl text-[11px] sm:text-xs font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 flex items-center justify-center gap-1 transition truncate';
       });
     }
 
@@ -1606,8 +1661,12 @@
       const isCinema = document.body.classList.contains('focus-cinema-mode');
       const next = forceOff ? false : !isCinema;
       document.body.classList.toggle('focus-cinema-mode', next);
-      document.getElementById('cinema-mode-text').textContent = next ? 'Odaktan Çık' : 'Sinema';
+      document.getElementById('cinema-mode-text').textContent = next ? 'Odaktan Çık' : 'Odak Modu';
       document.getElementById('btn-exit-cinema-inline').classList.toggle('hidden', !next);
+      if (next) {
+        switchRightTab('notes');
+        loadActiveNote();
+      }
     }
 
     function openGoalModal() {
