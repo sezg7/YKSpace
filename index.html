@@ -10,6 +10,8 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <!-- Lucide İkon Kütüphanesi -->
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <!-- Resmi YouTube IFrame Player API (Oynatma Listesi Video Geçişi İçin) -->
+  <script src="https://www.youtube.com/iframe_api"></script>
   <!-- Inter & JetBrains Mono Tipografi -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -367,16 +369,8 @@
         </div>
 
         <!-- YouTube Resmi Embed Alanı (16:9) -->
-        <div class="relative w-full aspect-video bg-abyss">
-          <iframe
-            id="yt-focus-iframe"
-            class="w-full h-full border-0"
-            src="about:blank"
-            title="YKSpace Odak Video Oynatıcı"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen>
-          </iframe>
+        <div id="yt-player-wrapper" class="relative w-full aspect-video bg-abyss">
+          <div id="yt-player-mount" class="w-full h-full"></div>
         </div>
 
         <!-- Oynatma Listesi Bölüm Kontrol Çubuğu -->
@@ -1092,35 +1086,80 @@
       const baseHost = mode === 'standard' ? 'https://www.youtube.com' : 'https://www.youtube-nocookie.com';
 
       const controlsBar = document.getElementById('playlist-controls-bar');
-      const iframe = document.getElementById('yt-focus-iframe');
       const epInput = document.getElementById('input-episode-index');
+      const idx = Math.max(1, parseInt(state.episodeIndex || 1, 10));
 
       if (pl.type === 'playlist') {
         controlsBar.classList.remove('hidden');
-        const idx = Math.max(1, parseInt(state.episodeIndex || 1, 10));
         epInput.value = idx;
-        if (mode === 'listtype') {
-          iframe.src = `${baseHost}/embed?listType=playlist&list=${encodeURIComponent(pl.ytId)}&rel=0&modestbranding=1&enablejsapi=1`;
-        } else {
-          iframe.src = `${baseHost}/embed/videoseries?list=${encodeURIComponent(pl.ytId)}&rel=0&modestbranding=1&enablejsapi=1`;
-        }
       } else {
         controlsBar.classList.add('hidden');
-        iframe.src = `${baseHost}/embed/${encodeURIComponent(pl.ytId)}?rel=0&modestbranding=1&enablejsapi=1`;
+      }
+
+      const wrapper = document.getElementById('yt-player-wrapper');
+      if (window.YT && window.YT.Player) {
+        if (window.ytPlayer && typeof window.ytPlayer.destroy === 'function') {
+          try { window.ytPlayer.destroy(); } catch (_) {}
+          window.ytPlayer = null;
+        }
+        wrapper.innerHTML = '<div id="yt-player-mount" class="w-full h-full"></div>';
+
+        const playerConfig = {
+          width: '100%',
+          height: '100%',
+          host: baseHost,
+          playerVars: pl.type === 'playlist'
+            ? { listType: 'playlist', list: pl.ytId, rel: 0, modestbranding: 1 }
+            : { rel: 0, modestbranding: 1 },
+          events: {
+            onReady: (e) => {
+              const iframeEl = e.target.getIframe();
+              if (iframeEl) {
+                iframeEl.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+                iframeEl.className = 'w-full h-full border-0';
+              }
+              if (pl.type === 'playlist' && idx > 1) {
+                try { e.target.playVideoAt(idx - 1); } catch (_) {}
+              }
+            },
+            onStateChange: (e) => {
+              if (pl.type === 'playlist' && typeof e.target.getPlaylistIndex === 'function') {
+                const curIdx = e.target.getPlaylistIndex();
+                if (typeof curIdx === 'number' && curIdx >= 0 && curIdx + 1 !== state.episodeIndex) {
+                  state.episodeIndex = curIdx + 1;
+                  document.getElementById('input-episode-index').value = state.episodeIndex;
+                  saveState();
+                  loadActiveNote();
+                }
+              }
+            }
+          }
+        };
+        if (pl.type !== 'playlist') {
+          playerConfig.videoId = pl.ytId;
+        }
+        window.ytPlayer = new YT.Player('yt-player-mount', playerConfig);
+      } else {
+        // YT IFrame API henüz yüklenmediyse doğrudan iframe fallback
+        window.pendingYTLoad = true;
+        const src = pl.type === 'playlist'
+          ? (mode === 'listtype'
+              ? `${baseHost}/embed?listType=playlist&list=${encodeURIComponent(pl.ytId)}&rel=0&modestbranding=1`
+              : `${baseHost}/embed/videoseries?list=${encodeURIComponent(pl.ytId)}&rel=0&modestbranding=1`)
+          : `${baseHost}/embed/${encodeURIComponent(pl.ytId)}?rel=0&modestbranding=1`;
+        wrapper.innerHTML = `<iframe id="yt-focus-iframe" class="w-full h-full border-0" src="${src}" title="YKSpace Odak Video Oynatıcı" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
       }
       loadActiveNote();
     }
 
-    // YouTube IFrame postMessage API ile oynatıcıyı yeniden yüklemeden video değiştir
-    function sendYTCommand(func, args = []) {
-      const iframe = document.getElementById('yt-focus-iframe');
-      if (!iframe || !iframe.contentWindow) return;
-      iframe.contentWindow.postMessage(JSON.stringify({
-        event: 'command',
-        func: func,
-        args: args
-      }), '*');
-    }
+    window.ytPlayer = null;
+    window.pendingYTLoad = false;
+    window.onYouTubeIframeAPIReady = function () {
+      if (window.pendingYTLoad) {
+        window.pendingYTLoad = false;
+        loadActivePlayer();
+      }
+    };
 
     function deletePlaylist(id) {
       if (state.playlists.length <= 1) {
@@ -1662,45 +1701,15 @@
         }
       });
 
-      // YouTube iframe yüklendiğinde dinleyiciyi kaydet & kayıtlı bölüm > 1 ise oraya atla
-      const ytIframeEl = document.getElementById('yt-focus-iframe');
-      ytIframeEl.addEventListener('load', () => {
-        if (ytIframeEl.src && ytIframeEl.src !== 'about:blank' && ytIframeEl.contentWindow) {
-          ytIframeEl.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 'ykspace' }), '*');
-          const pl = state.playlists.find(p => p.id === state.activePlaylistId);
-          if (pl && pl.type === 'playlist' && (state.episodeIndex || 1) > 1) {
-            setTimeout(() => {
-              sendYTCommand('playVideoAt', [state.episodeIndex - 1]);
-            }, 600);
-          }
-        }
-      });
-
-      // YouTube oynatıcıdan gelen aktif video sırası (playlistIndex) bilgisini senkronize et
-      window.addEventListener('message', (event) => {
-        if (!event.data || typeof event.data !== 'string') return;
-        if (!event.origin.includes('youtube.com') && !event.origin.includes('youtube-nocookie.com')) return;
-        try {
-          const data = JSON.parse(event.data);
-          if (data.event === 'infoDelivery' && data.info && typeof data.info.playlistIndex === 'number') {
-            const newEp = data.info.playlistIndex + 1;
-            if (newEp >= 1 && newEp !== state.episodeIndex) {
-              state.episodeIndex = newEp;
-              document.getElementById('input-episode-index').value = newEp;
-              saveState();
-              loadActiveNote();
-            }
-          }
-        } catch (_) {}
-      });
-
-      // Bölüm kontrolleri (postMessage ile doğrudan liste içi geçiş)
+      // Bölüm kontrolleri (Resmi YT.Player API ile liste içi video geçişi)
       document.getElementById('btn-prev-video').addEventListener('click', () => {
         if ((state.episodeIndex || 1) > 1) {
           state.episodeIndex--;
           document.getElementById('input-episode-index').value = state.episodeIndex;
           saveState();
-          sendYTCommand('previousVideo');
+          if (window.ytPlayer && typeof window.ytPlayer.previousVideo === 'function') {
+            window.ytPlayer.previousVideo();
+          }
           loadActiveNote();
         } else {
           showToast('Zaten 1. bölümdesin.', 'info');
@@ -1710,7 +1719,9 @@
         state.episodeIndex = (state.episodeIndex || 1) + 1;
         document.getElementById('input-episode-index').value = state.episodeIndex;
         saveState();
-        sendYTCommand('nextVideo');
+        if (window.ytPlayer && typeof window.ytPlayer.nextVideo === 'function') {
+          window.ytPlayer.nextVideo();
+        }
         loadActiveNote();
       });
       document.getElementById('btn-go-episode').addEventListener('click', () => {
@@ -1719,7 +1730,9 @@
         state.episodeIndex = targetEp;
         document.getElementById('input-episode-index').value = targetEp;
         saveState();
-        sendYTCommand('playVideoAt', [targetEp - 1]);
+        if (window.ytPlayer && typeof window.ytPlayer.playVideoAt === 'function') {
+          window.ytPlayer.playVideoAt(targetEp - 1);
+        }
         loadActiveNote();
       });
 
