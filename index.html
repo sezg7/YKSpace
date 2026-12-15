@@ -585,34 +585,30 @@
         </div>
       </div>
 
-      <!-- 5. NOT DEFTERİ: VİDEO ÖZEL NOTU & DERS NOTLARI -->
-      <div id="right-view-notes" class="hidden p-3.5 flex flex-col gap-2.5 flex-1 min-h-0 overflow-hidden">
-        <!-- Alt Sekme: Bu Videoya Ait Not vs Genel Ders Notu -->
-        <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-abyss border border-slate-800">
-          <button id="note-mode-video" type="button" class="px-2 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 text-white transition flex items-center justify-center gap-1">
+      <!-- 5. NOT DEFTERİ: SADE & KULLANIŞLI VİDEO / DERS NOTLARI -->
+      <div id="right-view-notes" class="hidden p-2.5 sm:p-3 flex flex-col gap-2 flex-1 min-h-0 overflow-hidden">
+        <!-- Alt Sekme: Video Notu vs Ders Notları -->
+        <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-abyss border border-slate-800 shrink-0">
+          <button id="note-mode-video" type="button" class="px-2 py-1 rounded-lg text-[11px] sm:text-xs font-medium bg-indigo-600 text-white transition flex items-center justify-center gap-1">
             <i data-lucide="video" class="w-3.5 h-3.5"></i>
-            <span>Bu Videoya Ait Not</span>
+            <span>Video Notu</span>
           </button>
-          <button id="note-mode-subject" type="button" class="px-2 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 transition flex items-center justify-center gap-1">
+          <button id="note-mode-subject" type="button" class="px-2 py-1 rounded-lg text-[11px] sm:text-xs font-medium text-slate-400 hover:text-slate-200 transition flex items-center justify-center gap-1">
             <i data-lucide="book" class="w-3.5 h-3.5"></i>
             <span>Ders Notları</span>
           </button>
         </div>
 
-        <!-- Aktif Video Bilgisi (Video Not Modunda) -->
-        <div id="video-note-header" class="px-2.5 py-2 rounded-xl bg-indigo-950/30 border border-indigo-500/25 flex items-center justify-between gap-2">
-          <div class="min-w-0">
-            <div class="text-[10px] uppercase tracking-wider text-indigo-300 font-semibold">Videoya Özel Kayıt</div>
-            <div id="video-note-context" class="text-xs text-slate-200 truncate font-medium">Ders - Bölüm 1</div>
-          </div>
-          <button id="btn-save-video-note" type="button" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium flex items-center gap-1 shrink-0 transition">
-            <i data-lucide="save" class="w-3.5 h-3.5"></i>
+        <!-- Kompakt Bağlam / Ders Seçimi Satırı -->
+        <div id="video-note-header" class="px-2.5 py-1.5 rounded-xl bg-indigo-950/25 border border-indigo-500/20 flex items-center justify-between gap-2 shrink-0">
+          <div id="video-note-context" class="text-[11px] text-indigo-200 truncate font-medium">Ders - Bölüm 1</div>
+          <button id="btn-save-video-note" type="button" class="px-2 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-medium flex items-center gap-1 shrink-0 transition">
+            <i data-lucide="save" class="w-3 h-3"></i>
             <span>Kaydet</span>
           </button>
         </div>
 
-        <!-- Ders Seçici (Genel Ders Not Modunda) -->
-        <div id="subject-note-header" class="hidden flex items-center justify-between gap-2">
+        <div id="subject-note-header" class="hidden flex items-center justify-between gap-1.5 shrink-0">
           <select id="select-note-subject" class="flex-1 px-2.5 py-1.5 rounded-xl bg-abyss border border-slate-700/80 text-xs font-medium text-slate-200 focus:outline-none focus:border-sky-500">
             <option value="Fizik">Fizik Notları</option>
             <option value="Biyoloji">Biyoloji Notları</option>
@@ -621,38 +617,39 @@
             <option value="Geometri">Geometri Notları</option>
             <option value="Genel">Genel YKS Notları</option>
           </select>
-          <button id="btn-insert-timestamp" type="button" class="px-2.5 py-1.5 rounded-xl bg-indigo-600/25 hover:bg-indigo-600/40 border border-indigo-500/40 text-indigo-300 text-xs font-medium flex items-center gap-1 transition" title="Aktif ders, bölüm ve saati nota ekle">
-            <i data-lucide="clock" class="w-3.5 h-3.5"></i>
-            <span>Zaman Damgası</span>
+          <button id="btn-insert-timestamp" type="button" class="px-2.5 py-1.5 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/35 border border-indigo-500/35 text-indigo-300 text-[11px] font-medium flex items-center gap-1 shrink-0 transition" title="Aktif ders ve saati ekle">
+            <i data-lucide="clock" class="w-3 h-3"></i>
+            <span>Saat</span>
           </button>
         </div>
 
-        <!-- Zengin Not Biçimlendirme & Renk Çubuğu -->
-        <div id="note-toolbar" class="flex flex-wrap items-center gap-1 p-1.5 rounded-xl bg-abyss/90 border border-slate-800">
-          <button type="button" data-note-cmd="heading" class="px-2 py-1 rounded-lg hover:bg-elevated text-[11px] font-bold text-sky-300 transition" title="Başlık Ekle">H1</button>
-          <button type="button" data-note-cmd="bold" class="px-2 py-1 rounded-lg hover:bg-elevated text-[11px] font-bold text-slate-200 transition" title="Kalın">K</button>
-          <button type="button" data-note-cmd="list" class="px-2 py-1 rounded-lg hover:bg-elevated text-[11px] text-slate-200 transition" title="Madde İşareti">&bull; Liste</button>
-          <div class="h-4 w-px bg-slate-800 mx-0.5"></div>
-          <button type="button" data-note-color="#e2e8f0" class="w-4 h-4 rounded-full bg-slate-200 border border-slate-600 hover:scale-110 transition" title="Normal Beyaz"></button>
-          <button type="button" data-note-color="#fb7185" class="w-4 h-4 rounded-full bg-rose-400 border border-rose-300/50 hover:scale-110 transition" title="Kırmızı (Önemli)"></button>
-          <button type="button" data-note-color="#38bdf8" class="w-4 h-4 rounded-full bg-sky-400 border border-sky-300/50 hover:scale-110 transition" title="Mavi (Tanım / Formül)"></button>
-          <button type="button" data-note-color="#34d399" class="w-4 h-4 rounded-full bg-emerald-400 border border-emerald-300/50 hover:scale-110 transition" title="Yeşil (Anlaşıldı / İpucu)"></button>
-          <button type="button" data-note-color="#fbbf24" class="w-4 h-4 rounded-full bg-amber-400 border border-amber-300/50 hover:scale-110 transition" title="Sarı (Dikkat)"></button>
-          <div class="h-4 w-px bg-slate-800 mx-0.5"></div>
-          <label class="px-2 py-1 rounded-lg hover:bg-elevated text-[11px] text-slate-300 cursor-pointer flex items-center gap-1 transition" title="Ekran görüntüsü veya görsel ekle (Ctrl+V ile de yapıştırabilirsin)">
+        <!-- Sade Biçimlendirme & Renk Çubuğu -->
+        <div id="note-toolbar" class="flex items-center justify-between gap-1 px-2 py-1 rounded-xl bg-abyss/90 border border-slate-800 shrink-0">
+          <div class="flex items-center gap-1">
+            <button type="button" data-note-cmd="heading" class="px-1.5 py-0.5 rounded-md hover:bg-elevated text-[11px] font-bold text-sky-300 transition" title="Başlık">H1</button>
+            <button type="button" data-note-cmd="bold" class="px-1.5 py-0.5 rounded-md hover:bg-elevated text-[11px] font-bold text-slate-200 transition" title="Kalın">K</button>
+            <button type="button" data-note-cmd="list" class="px-1.5 py-0.5 rounded-md hover:bg-elevated text-[11px] text-slate-200 transition" title="Madde İşareti">&bull; Liste</button>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" data-note-color="#e2e8f0" class="w-3.5 h-3.5 rounded-full bg-slate-200 border border-slate-600 hover:scale-110 transition" title="Beyaz"></button>
+            <button type="button" data-note-color="#fb7185" class="w-3.5 h-3.5 rounded-full bg-rose-400 hover:scale-110 transition" title="Kırmızı"></button>
+            <button type="button" data-note-color="#38bdf8" class="w-3.5 h-3.5 rounded-full bg-sky-400 hover:scale-110 transition" title="Mavi"></button>
+            <button type="button" data-note-color="#34d399" class="w-3.5 h-3.5 rounded-full bg-emerald-400 hover:scale-110 transition" title="Yeşil"></button>
+            <button type="button" data-note-color="#fbbf24" class="w-3.5 h-3.5 rounded-full bg-amber-400 hover:scale-110 transition" title="Sarı"></button>
+          </div>
+          <label class="px-1.5 py-0.5 rounded-md hover:bg-elevated text-[11px] text-slate-300 cursor-pointer flex items-center gap-1 transition" title="Görsel / Ekran Görüntüsü Ekle (Ctrl+V)">
             <i data-lucide="image-plus" class="w-3.5 h-3.5 text-emerald-400"></i>
-            <span class="hidden sm:inline">Görsel</span>
             <input id="input-note-image" type="file" accept="image/*" class="hidden" />
           </label>
         </div>
 
-        <div id="editor-notes" contenteditable="true" data-placeholder="Renkli not al veya Ctrl+V ile ekran görüntüsü yapıştır..." class="flex-1 min-h-[190px] w-full p-3 rounded-xl bg-abyss border border-slate-700/80 text-xs sm:text-sm leading-relaxed text-slate-200 overflow-y-auto focus:outline-none focus:border-sky-500"></div>
+        <div id="editor-notes" contenteditable="true" data-placeholder="Renkli not al veya Ctrl+V ile ekran görüntüsü yapıştır..." class="flex-1 min-h-0 w-full p-2.5 sm:p-3 rounded-xl bg-abyss border border-slate-700/80 text-xs sm:text-sm leading-relaxed text-slate-200 overflow-y-auto focus:outline-none focus:border-sky-500"></div>
 
-        <div class="flex items-center justify-between gap-2 pt-0.5">
-          <span id="note-save-status" class="text-[11px] text-slate-500">Otomatik kaydedildi</span>
-          <div class="flex items-center gap-1.5">
-            <button id="btn-download-note-txt" type="button" class="px-2.5 py-1.5 rounded-xl bg-panel hover:bg-elevated border border-slate-700 text-xs font-medium text-slate-200 transition">.txt İndir</button>
-            <button id="btn-download-note-pdf" type="button" class="px-2.5 py-1.5 rounded-xl bg-rose-600/20 hover:bg-rose-600/35 border border-rose-500/40 text-xs font-medium text-rose-300 transition">.pdf İndir</button>
+        <div class="flex items-center justify-between gap-2 shrink-0">
+          <span id="note-save-status" class="text-[10px] text-slate-500 truncate">Otomatik kaydedildi</span>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="btn-download-note-txt" type="button" class="px-2 py-1 rounded-lg bg-panel hover:bg-elevated border border-slate-700 text-[11px] font-medium text-slate-200 transition">.txt</button>
+            <button id="btn-download-note-pdf" type="button" class="px-2 py-1 rounded-lg bg-rose-600/20 hover:bg-rose-600/35 border border-rose-500/40 text-[11px] font-medium text-rose-300 transition">.pdf</button>
           </div>
         </div>
       </div>
@@ -696,14 +693,14 @@
           <input id="input-pl-title" type="text" required placeholder="Örn: AYT Matematik Türev Kampı" class="w-full px-3 py-2 rounded-xl bg-abyss border border-slate-700 text-sm text-slate-100 focus:outline-none focus:border-sky-500" />
         </div>
         <div>
-          <label for="input-pl-url" class="block text-xs font-medium text-slate-300 mb-1">YouTube Linki (Tek veya Birden Fazla Video / Playlist)</label>
+          <label for="input-pl-url" class="block text-xs font-medium text-slate-300 mb-1">Tekli Video Linkleri (Site İçi Playlist Oluştur)</label>
           <div class="flex items-center gap-1.5 mb-2">
-            <input id="input-pl-quick-add" type="text" placeholder="Tek tek video linki yapıştırıp + Ekle'ye bas..." class="flex-1 min-w-0 px-3 py-1.5 rounded-xl bg-abyss border border-slate-700 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-500" />
+            <input id="input-pl-quick-add" type="text" placeholder="Tekli YouTube video linki yapıştırıp + Ekle'ye bas..." class="flex-1 min-w-0 px-3 py-1.5 rounded-xl bg-abyss border border-slate-700 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-500" />
             <button id="btn-pl-quick-add" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium shrink-0 transition">+ Ekle</button>
           </div>
-          <textarea id="input-pl-url" rows="3" required placeholder="Tek bir playlist/video linki yapıştırın&#10;VEYA her satıra bir tekil video linki yazarak kendi playlistinizi oluşturun" class="w-full px-3 py-2 rounded-xl bg-abyss border border-slate-700 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-sky-500 resize-y"></textarea>
+          <textarea id="input-pl-url" rows="3" required placeholder="Tekli video linklerini tek tek + Ekle ile veya alt alta buraya yapıştırarak kendi playlistini oluştur..." class="w-full px-3 py-2 rounded-xl bg-abyss border border-slate-700 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-sky-500 resize-y"></textarea>
           <div id="pl-url-detect-badge" class="hidden mt-1.5 px-2.5 py-1 rounded-lg text-[11px] font-medium"></div>
-          <p class="text-[11px] text-slate-400 mt-1 leading-snug">Birden fazla tekil video linkini alt alta veya boşlukla yapıştırırsanız otomatik özel playlist oluşturulur. Kendi YouTube listeleriniz için gizliliği <strong>Herkese Açık</strong> veya <strong>Liste Dışı</strong> yapın (<em>Daha Sonra İzle</em> / <em>Beğenilenler</em> listeleri YouTube tarafından dışarıya kapalıdır).</p>
+          <p class="text-[11px] text-amber-300/90 mt-1.5 leading-snug"><strong>Not:</strong> Kişisel YouTube oynatma listeleri YouTube tarafından dış sitelerde oynatmaya kapatılabildiği için, kendi listeni <strong>tekli video linklerini</strong> ekleyerek burada oluşturman önerilir.</p>
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
@@ -2252,8 +2249,8 @@
           badge.className = 'mt-1.5 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
           badge.textContent = `Algılandı: ${parsed.videoIds.length} videodan oluşan özel playlist`;
         } else if (parsed.type === 'playlist') {
-          badge.className = 'mt-1.5 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-sky-500/15 text-sky-300 border border-sky-500/30';
-          badge.textContent = 'Algılandı: YouTube Oynatma Listesi';
+          badge.className = 'mt-1.5 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-amber-500/15 text-amber-300 border border-amber-500/30';
+          badge.textContent = 'Uyarı: Kişisel YouTube listeleri dışarıya kapalı olabilir. Çalışmazsa videoların tekli linklerini alt alta ekle.';
         } else {
           badge.className = 'mt-1.5 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-indigo-500/15 text-indigo-300 border border-indigo-500/30';
           badge.textContent = 'Algılandı: Tekil Video (Alt satıra başka link ekleyerek listeye çevirebilirsin)';
@@ -2499,13 +2496,19 @@
 
       editorEl.addEventListener('paste', (e) => {
         const items = e.clipboardData?.items;
-        if (!items) return;
-        for (const item of items) {
-          if (item.type && item.type.startsWith('image/')) {
-            e.preventDefault();
-            insertCompressedImageToNote(item.getAsFile());
-            return;
+        if (items) {
+          for (const item of items) {
+            if (item.type && item.type.startsWith('image/')) {
+              e.preventDefault();
+              insertCompressedImageToNote(item.getAsFile());
+              return;
+            }
           }
+        }
+        const text = e.clipboardData?.getData('text/plain');
+        if (typeof text === 'string') {
+          e.preventDefault();
+          document.execCommand('insertText', false, text);
         }
       });
 
